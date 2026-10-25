@@ -190,6 +190,7 @@ public class MindMachineQuest extends MainQuest {
         state.waitForReturn();
         TeleportBetweenWorldsTransition.transition(model, mapSubView, destinationPosition);
         model.getParty().getHorseHandler().abandonHorses(model);
+        model.getParty().getHorseHandler().clearLostHorses(model);
         state.println("Press enter to continue.");
         state.waitForReturn();
         CollapsingTransition.transition(model, model.getCurrentHex().getImageSubView(model));

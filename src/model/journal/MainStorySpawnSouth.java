@@ -60,15 +60,17 @@ public class MainStorySpawnSouth extends MainStorySpawnLocation {
     protected void addPastRoads(World world) {
         List<MyPair<Point, Integer>> pastRoads =
         List.of(
+                new MyPair<>(new Point(13, 1), Direction.SOUTH_EAST),
+                new MyPair<>(new Point(14, 1), Direction.SOUTH_EAST | Direction.NORTH_WEST),
+                new MyPair<>(new Point(15, 2), Direction.NORTH_WEST | Direction.NORTH_EAST | Direction.SOUTH),
                 new MyPair<>(new Point(16, 1), Direction.SOUTH_WEST | Direction.NORTH_EAST),
-                new MyPair<>(new Point(17, 1), Direction.SOUTH_WEST),
+                new MyPair<>(new Point(17, 1), Direction.SOUTH_WEST | Direction.NORTH_EAST),
                 new MyPair<>(new Point(18, 0), Direction.SOUTH_WEST | Direction.SOUTH_EAST),
                 new MyPair<>(new Point(19, 1), Direction.NORTH_WEST | Direction.SOUTH),
-                new MyPair<>(new Point(19, 2), Direction.NORTH)
+                new MyPair<>(new Point(19, 2), Direction.NORTH | Direction.SOUTH_WEST),
+                new MyPair<>(new Point(18, 2), Direction.NORTH_EAST)
         );
-        for (MyPair<Point, Integer> pair : pastRoads) {
-            world.getHex(pair.first).setRoads(pair.second);
-        }
+        addRoads(world, pastRoads); // Roads from Mines of Desolation to ruins of Elle
     }
 
     @Override

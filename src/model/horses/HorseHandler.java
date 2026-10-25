@@ -212,4 +212,8 @@ public class HorseHandler extends ArrayList<Horse> {
         }
         return horseToUse;
     }
+
+    public void clearLostHorses(Model model) {
+        lostHorses.clear();
+    }
 }

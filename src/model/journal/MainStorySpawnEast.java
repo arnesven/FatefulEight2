@@ -58,9 +58,12 @@ public class MainStorySpawnEast extends MainStorySpawnLocation {
                         new MyPair<>(new Point(9, 2), Direction.NORTH | Direction.SOUTH_WEST),
                         new MyPair<>(new Point(8, 2), Direction.NORTH_EAST | Direction.SOUTH_WEST),
                         new MyPair<>(new Point(7, 3), Direction.NORTH_EAST | Direction.NORTH_WEST),
-                        new MyPair<>(new Point(6, 2), Direction.SOUTH_EAST | Direction.SOUTH_WEST),
+                        new MyPair<>(new Point(6, 2), Direction.SOUTH_EAST | Direction.SOUTH_WEST | Direction.NORTH),
                         new MyPair<>(new Point(5, 3), Direction.SOUTH | Direction.NORTH_WEST | Direction.NORTH_EAST)
                 ));
+
+        addRoads(w, List.of(// Road from crossroads up to ruins of Elle
+                new MyPair<>(new Point(6, 1), Direction.SOUTH)));
 
         addRoads(w, List.of( // Road from the north-west crossroads to the mines of despair.
                         new MyPair<>(new Point(4, 2), Direction.SOUTH_EAST | Direction.SOUTH_WEST),
