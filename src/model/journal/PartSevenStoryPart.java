@@ -10,15 +10,12 @@ import model.map.Direction;
 import model.map.locations.AncientCityLocation;
 import model.quests.MainQuest;
 import model.quests.MindMachineQuest;
-import model.quests.Quest;
 import model.states.EveningState;
 import model.states.GameState;
 import model.states.dailyaction.TownDailyActionState;
-import view.JournalView;
 import view.subviews.PortraitSubView;
 
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public class PartSevenStoryPart extends StoryPart {
@@ -142,7 +139,7 @@ public class PartSevenStoryPart extends StoryPart {
     }
 
     public static AncientCityLocation getCityB(Model model) {
-        return internalGetCity(model, model.getMainStory().getPastCapityB());
+        return internalGetCity(model, model.getMainStory().getPastCityB());
     }
 
     private class MakeUpAPlanForThePastEventEveningState extends EveningState {

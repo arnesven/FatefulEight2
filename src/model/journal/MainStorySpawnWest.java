@@ -60,7 +60,8 @@ public class MainStorySpawnWest extends MainStorySpawnLocation {
                        new Point(7, 4),
                        new Point(2, 12),
                        new Point(18, 11),
-                       new Point(19, 3)));
+                       new Point(19, 3),
+                       new Point(16, 12)));
         this.potentialMutineers = makePotentialMutineers();
         this.realMutineer = MyRandom.sample(potentialMutineers);
     }

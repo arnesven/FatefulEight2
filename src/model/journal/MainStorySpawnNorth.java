@@ -6,10 +6,10 @@ import model.mainstory.*;
 import model.mainstory.vikings.GainSupportOfVikingsTask;
 import model.map.*;
 import model.map.locations.*;
+import util.MyPair;
 
 import java.awt.*;
 import java.util.List;
-import java.util.Map;
 
 public class MainStorySpawnNorth extends MainStorySpawnLocation {
     private AdvancedAppearance arabella = new DarkElfArabellaAppearance();;
@@ -24,12 +24,13 @@ public class MainStorySpawnNorth extends MainStorySpawnLocation {
               new Point(18, 14),
                 "Vikings",
                 WorldBuilder.VIKING_VILLAGE_LOCATION,
-                new MainStoryPastData(new Point(1, 9), new Point(14, 4),
-                        TombLocation.HAARFAGRE_TOMB, RuinsLocation.URH_RUINS, RuinsLocation.GROUND_RUINS,
+                new MainStoryPastData(new Point(1, 8), new Point(14, 4),
+                        TombLocation.HAARFAGRE_TOMB, RuinsLocation.URH_RUINS, RuinsLocation.GROND_RUINS,
                 new Point(0, 0),
                 new Point(1, 13),
                 new Point(17, 13),
-                new Point(18, 2)));
+                new Point(18, 2),
+                new Point(1, 9)));
     }
 
     @Override
@@ -60,6 +61,13 @@ public class MainStorySpawnNorth extends MainStorySpawnLocation {
 
     @Override
     protected void addPastRoads(World w) {
-
+        // ROAD FROM ENTRY POINT TO CITY OF URH.
+        addRoads(w, List.of(
+                new MyPair<>(new Point(1, 9), Direction.NORTH),
+                new MyPair<>(new Point(1, 8), Direction.SOUTH | Direction.NORTH_EAST),
+                new MyPair<>(new Point(2, 7), Direction.SOUTH_WEST | Direction.NORTH_WEST | Direction.NORTH_EAST),
+                new MyPair<>(new Point(3, 7), Direction.SOUTH_WEST | Direction.SOUTH_EAST),
+                new MyPair<>(new Point(4, 7), Direction.NORTH_WEST | Direction.SOUTH_EAST),
+                new MyPair<>(new Point(5, 8), Direction.NORTH_WEST | Direction.SOUTH)));
     }
 }

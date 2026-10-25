@@ -13,9 +13,11 @@ public class MainStoryPastData implements Serializable {
     public final Point anguish;
     public final Point sorrow;
     public final Point desolation;
+    public final Point ruins;
 
     public MainStoryPastData(Point entry, Point ulCorner, String capital, String cityA, String cityB,
-                             Point despairPoint, Point anguishPoint, Point sorrowPoint, Point desolationPoint) {
+                             Point despairPoint, Point anguishPoint, Point sorrowPoint, Point desolationPoint,
+                             Point ruins) {
         entryPoint = entry;
         upperLeftCorner = ulCorner;
         capitalCity = capital;
@@ -25,5 +27,6 @@ public class MainStoryPastData implements Serializable {
         anguish = anguishPoint;
         sorrow = sorrowPoint;
         desolation = desolationPoint;
+        this.ruins = ruins;
     }
 }

@@ -5,10 +5,7 @@ import model.characters.appearance.AdvancedAppearance;
 import model.mainstory.GainSupportOfNeighborKingdomTask;
 import model.mainstory.GainSupportOfRemotePeopleTask;
 import model.mainstory.MainStoryPastData;
-import model.map.WastelandHex;
-import model.map.World;
-import model.map.WorldBuilder;
-import model.map.WorldHex;
+import model.map.*;
 import model.map.locations.MiningTownLocation;
 import util.MyPair;
 import view.MyColors;
@@ -96,12 +93,14 @@ public abstract class MainStorySpawnLocation implements Serializable {
         Point anguishPoint = pastData.anguish;
         Point sorrowPoint = pastData.sorrow;
         Point desolationPoint = pastData.desolation;
+        Point ruinsPoint = pastData.ruins;
 
         World w = WorldBuilder.buildPastWorld(getPastUpperLeftCornerPoint(), Map.of(
                 dispairPoint, new WastelandHex(0, 0, WorldBuilder.ORIGINAL),
                 anguishPoint, new WastelandHex(0, 0, WorldBuilder.ORIGINAL),
                 sorrowPoint, new WastelandHex(0, 0, WorldBuilder.ORIGINAL),
-                desolationPoint, new WastelandHex(0, 0, WorldBuilder.ORIGINAL)));
+                desolationPoint, new WastelandHex(0, 0, WorldBuilder.ORIGINAL),
+                ruinsPoint, new FieldsHex(0, 0, WorldBuilder.ORIGINAL)));
         WorldHex hex = w.getHex(dispairPoint);
         hex.setLocation(new MiningTownLocation("Despair"));
         hex = w.getHex(anguishPoint);
@@ -109,7 +108,10 @@ public abstract class MainStorySpawnLocation implements Serializable {
         hex = w.getHex(sorrowPoint);
         hex.setLocation(new MiningTownLocation("Sorrow"));
         hex = w.getHex(desolationPoint);
+
         hex.setLocation(new MiningTownLocation("Desolation"));
+        hex = w.getHex(ruinsPoint);
+        hex.setLocation(new RuinsLocation("Elle"));
 
         addPastFishingVillages(w);
         addPastRoads(w);

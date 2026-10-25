@@ -342,7 +342,7 @@ public class MainStory implements Serializable {
         return spawnData.getPastCityA();
     }
 
-    public String getPastCapityB() {
+    public String getPastCityB() {
         return spawnData.getPastCityB();
     }
 

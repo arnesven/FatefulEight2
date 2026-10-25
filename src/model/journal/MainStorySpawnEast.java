@@ -31,7 +31,8 @@ public class MainStorySpawnEast extends MainStorySpawnLocation {
                       new Point(1, 2),
                       new Point(1, 13),
                       new Point(17, 13),
-                      new Point(18, 0)));
+                      new Point(18, 0),
+                      new Point(6, 1)));
     }
 
     @Override

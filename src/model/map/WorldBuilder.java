@@ -2,7 +2,6 @@ package model.map;
 
 import model.Model;
 import model.map.locations.*;
-import util.MyPair;
 
 import java.awt.*;
 import java.util.HashMap;
@@ -163,7 +162,7 @@ public class WorldBuilder {
         addTomb(contents, 35, 8, TombLocation.VORHUNDREN_TOMB, 0, 0);
 
         addRoadsAndRivers(contents,26, 10, SOUTH_WEST | SOUTH_EAST, 0);
-        addRuins(contents, 28, 10, RuinsLocation.GROUND_RUINS, SOUTH_WEST | SOUTH_EAST, 0);
+        addRuins(contents, 28, 10, RuinsLocation.GROND_RUINS, SOUTH_WEST | SOUTH_EAST, 0);
         addRoadsAndRivers(contents,30, 10, SOUTH_WEST | SOUTH_EAST | NORTH, 0);
 
         addTemple(contents, TEMPLE_CRYSTAL.x, TEMPLE_CRYSTAL.y, "Crystal");
