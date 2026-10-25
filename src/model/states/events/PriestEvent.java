@@ -55,7 +55,7 @@ public class PriestEvent extends GeneralInteractionEvent {
     protected boolean doMainEventAndShowDarkDeeds(Model model) {
         print("The priest offers to heal the members of the party - for a small 'donation'. ");
         randomSayIfPersonality(PersonalityTrait.stingy, List.of(model.getParty().getLeader()),
-                MyStrings.capitalize(MyStrings.nthWord(BLESS_COST)) + " gold for a guy to wave his hands at you? What a rip off!");
+                MyStrings.capitalize(MyStrings.numberWord(BLESS_COST)) + " gold for a guy to wave his hands at you? What a rip off!");
         randomSayIfPersonality(PersonalityTrait.benevolent, List.of(model.getParty().getLeader()),
                 "This is a good way to spend money.");
         randomSayIfPersonality(PersonalityTrait.generous, List.of(model.getParty().getLeader()),

@@ -14,13 +14,11 @@ import model.items.weapons.Pistol;
 import model.mainstory.*;
 import model.mainstory.pirates.GainSupportOfPiratesTask;
 import model.mainstory.pirates.PotentialMutineer;
-import model.map.RuinsLocation;
-import model.map.TombLocation;
-import model.map.World;
-import model.map.WorldBuilder;
+import model.map.*;
 import model.map.locations.*;
 import model.races.Race;
 import util.MyLists;
+import util.MyPair;
 import util.MyRandom;
 import view.MyColors;
 import view.subviews.PortraitSubView;
@@ -84,7 +82,17 @@ public class MainStorySpawnWest extends MainStorySpawnLocation {
 
     @Override
     protected void addPastRoads(World w) {
+        addRoads(w, List.of( // From ruins of Elle to Sorrow
+                new MyPair<>(new Point(16, 12), Direction.NORTH),
+                new MyPair<>(new Point(16, 11), Direction.SOUTH | Direction.NORTH_EAST | Direction.NORTH_WEST),
+                new MyPair<>(new Point(17, 11), Direction.SOUTH_WEST | Direction.SOUTH_EAST),
+                new MyPair<>(new Point(18, 11), Direction.SOUTH_EAST)
+        ));
 
+
+        addRoads(w, List.of( // From crossroads to City of Zand
+            new MyPair<>(new Point(15, 11), Direction.SOUTH_EAST | Direction.NORTH_WEST)
+        ));
     }
 
     @Override
