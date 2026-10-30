@@ -113,6 +113,7 @@ public class PortraitAnimations implements Serializable {
     public synchronized void addSpeakAnimation(Point pOrig, String text,
                                                CharacterAppearance appearance,
                                                boolean vampireTeeth) {
+        // Caution, appearance can be null (silhouette)!
         lookers.remove(appearance);
         Point p = new Point(pOrig.x, pOrig.y);
         p.x += 3;

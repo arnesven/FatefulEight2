@@ -3,11 +3,14 @@ package model.map.locations;
 import model.Model;
 import model.SteppingMatrix;
 import model.journal.PartSevenStoryPart;
+import model.journal.StoryPart;
+import model.states.DailyEventState;
 import model.states.GameState;
 import model.states.dailyaction.AdvancedDailyActionState;
 import model.states.dailyaction.AncientCityDailyActionState;
 import model.states.dailyaction.DailyActionNode;
 import model.states.dailyaction.shops.*;
+import util.MyLists;
 import view.GameView;
 import view.MyColors;
 import view.help.HelpDialog;
@@ -58,6 +61,19 @@ public class AncientCityLocation extends TownishLocation {
     public GameState getEveningState(Model model, boolean freeLodge, boolean freeRations) {
         boolean isCapital = this == PartSevenStoryPart.getCapitalCity(model);
         return new AncientCityDailyActionState(model, this, isCapital);
+    }
+
+    @Override
+    public DailyEventState generateEvent(Model model) {
+        StoryPart partSeven = MyLists.find(model.getMainStory().getStoryParts(), sp -> sp instanceof PartSevenStoryPart);
+        if (partSeven != null) {
+            DailyEventState ev = ((PartSevenStoryPart)partSeven).getAncientCityEvent(model);
+            if (ev != null) {
+                return ev;
+            }
+        }
+
+        return super.generateEvent(model);
     }
 
     @Override

@@ -192,8 +192,8 @@ public class PortraitSubView extends SubView {
         model.getLog().waitForAnimationToFinish();
         MyPair<Integer, String> pair = CalloutSprite.getSpriteNumForText(line);
         state.printQuote(portraitName, pair.second);
+        portraitAnimations.addSpeakAnimation(CHAR_LOCATION, line, appearance, false);
         if (appearance != null) {
-            portraitAnimations.addSpeakAnimation(CHAR_LOCATION, line, appearance, false);
             portraitAnimations.setFacialExpression(appearance, expression, FacialExpression.END_OF_CALLOUT);
         }
     }

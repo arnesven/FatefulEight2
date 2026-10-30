@@ -49,14 +49,17 @@ public class OfferedQuest implements Serializable {
     }
 
     public boolean isPartyInOfferPosition(Model model) {
-        //if (world == WorldType.original) {
+        if (world == WorldType.original) {
             return model.partyIsInOverworldPosition(remotePath.getFirst());
-        //}
+        }
+        return model.partyIsInPosition(remotePath.getFirst(), world);
     }
 
     public boolean isPartyInRemotePosition(Model model) {
-        //if (world == WorldType.original) {
-        return model.partyIsInOverworldPosition(remotePath.getLast());
+        if (world == WorldType.original) {
+            return model.partyIsInOverworldPosition(remotePath.getLast());
+        }
+        return model.partyIsInPosition(remotePath.getLast(), world);
     }
 
     public boolean isCompleted() {

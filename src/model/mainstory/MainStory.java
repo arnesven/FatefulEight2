@@ -164,6 +164,8 @@ public class MainStory implements Serializable {
         map.put(jadeCrownQanoiQuest.getName(), jadeCrownQanoiQuest);
         MindMachineQuest machineQuest = new MindMachineQuest();
         map.put(machineQuest.getName(), machineQuest);
+        HostageNegotiationQuest hostageQuest = new HostageNegotiationQuest();
+        map.put(hostageQuest.getName(), hostageQuest);
         return map;
     }
 

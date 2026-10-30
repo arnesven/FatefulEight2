@@ -17,7 +17,7 @@ public class SpeakingAnimation implements Serializable {
                              CharacterAppearance app, boolean vampireTeeth) {
         this.location = location;
         callout = makeCalloutSprite(text);
-        if (app.showFacialHair() && app.supportsSpeakingAnimation()) {
+        if (app != null && app.showFacialHair() && app.supportsSpeakingAnimation()) {
             MyColors skinColor = app.hasAlternateSkinColor() ? app.getAlternateSkinColor() : app.getRace().getColor();
             int lengthOfMovement = Math.max(15, text.length());
             mouthAnimation = new MouthMovementSprite(lengthOfMovement, skinColor,

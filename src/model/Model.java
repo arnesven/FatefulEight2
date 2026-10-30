@@ -639,6 +639,10 @@ public class Model {
                 !gameData.inUnderworld && position.equals(getParty().getPosition());
     }
 
+    public boolean partyIsInPosition(Point point, WorldType world) {
+        return gameData.currentWorld == world && point.equals(getParty().getPosition());
+    }
+
     public void setStartingPosition(Point position) {
         gameData.party.setStartingPosition(position);
     }

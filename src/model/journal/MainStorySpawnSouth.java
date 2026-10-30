@@ -27,7 +27,7 @@ public class MainStorySpawnSouth extends MainStorySpawnLocation {
                 "Jungle Tribe",
                 WorldBuilder.JUNGLE_VILLAGE_LOCATION,
                 new MainStoryPastData(new Point(18, 1), new Point(14, 23),
-                        RuinsLocation.ZAND_RUINS, TombLocation.UZOCTL_TOMB, TombLocation.XALARDIUM_TOMB,
+                        RuinsLocation.ZAND_RUINS, TombLocation.XALARDIUM_TOMB, TombLocation.UZOCTL_TOMB,
                         new Point(3, 1),
                         new Point(2, 11),
                         new Point(17, 13),

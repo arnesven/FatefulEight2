@@ -29,6 +29,7 @@ public class VisitAncientCityTask extends PastWorldDestinationTask {
             @Override
             public String getText() {
                 return "You've heard about the " + cityName + ". It is supposedly not as dangerous as the capital of Recca. " +
+                        "There are those resisting the Quad's rule there. " +
                         "You should visit it.";
             }
 

@@ -3,13 +3,18 @@ package model.journal;
 import model.Model;
 import model.characters.GameCharacter;
 import model.characters.PersonalityTrait;
+import model.characters.appearance.SilhouetteAppearance;
+import model.mainstory.MainStory;
 import model.mainstory.thepast.FindArabellaTask;
 import model.mainstory.thepast.ThePastJournalEntry;
 import model.mainstory.thepast.VisitAncientCityTask;
 import model.map.Direction;
 import model.map.locations.AncientCityLocation;
+import model.quests.AvertTheMutinyQuest;
+import model.quests.HostageNegotiationQuest;
 import model.quests.MainQuest;
 import model.quests.MindMachineQuest;
+import model.states.DailyEventState;
 import model.states.EveningState;
 import model.states.GameState;
 import model.states.dailyaction.TownDailyActionState;
@@ -52,7 +57,10 @@ public class PartSevenStoryPart extends StoryPart {
     }
 
     @Override
-    public void setQuestPortrait(Model model, MainQuest quest) {}
+    public void setQuestPortrait(Model model, MainQuest quest) {
+        System.out.println("TODO: Set quest portrait");
+        prepareQuest(quest, new SilhouetteAppearance(), "Resistance Leader");
+    }
 
     @Override
     protected boolean isCompleted() {
@@ -140,6 +148,13 @@ public class PartSevenStoryPart extends StoryPart {
 
     public static AncientCityLocation getCityB(Model model) {
         return internalGetCity(model, model.getMainStory().getPastCityB());
+    }
+
+    public DailyEventState getAncientCityEvent(Model model) {
+        if (model.getCurrentHex().getLocation() == getCityB(model)) {
+            return new MeetWithResistanceLeaderEvent(model);
+        }
+        return null;
     }
 
     private class MakeUpAPlanForThePastEventEveningState extends EveningState {
@@ -264,6 +279,19 @@ public class PartSevenStoryPart extends StoryPart {
                 return model.getWorld().getPositionForLocation(cap);
             }
             return null;
+        }
+    }
+
+    private static class MeetWithResistanceLeaderEvent extends DailyEventState {
+        public MeetWithResistanceLeaderEvent(Model model) {
+            super(model);
+        }
+
+        @Override
+        protected void doEvent(Model model) {
+            println("TODO: Meet with resistance leader. He offers quest.");
+            model.getParty().getQuestHandler().offerQuest(model, MainStory.getQuest(HostageNegotiationQuest.QUEST_NAME));
+            JournalEntry.printJournalUpdateMessage(model);
         }
     }
 }
