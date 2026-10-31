@@ -214,7 +214,8 @@ public class AuctionEvent extends PersonalityTraitEvent {
         partyMemberSay(main, "Uhm... pink?");
         println("Another person who has been standing near by suddenly joins the conversation.");
         showExplicitPortrait(model, manager, "Manager");
-        portraitSay("Sir. We must insist that you pay the sum you bid now. We will have no funny business here.");
+        portraitSay((main.getGender() ? "Madam" : "Sir") +
+                ". We must insist that you pay the sum you bid now. We will have no funny business here.");
         return false;
     }
 

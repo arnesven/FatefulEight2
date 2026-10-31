@@ -55,6 +55,7 @@ public class QuadGoonsEvent extends DailyEventState {
             case 6:
                 return new QuadGoonHunter(findGroup(QuadGoonHunter.class, enemies, groups));
             case 7:
+                return new QuadGoonAssassin(findGroup(QuadGoonAssassin.class, enemies, groups));
             case 8:
                 return new QuadGoonFencer(findGroup(QuadGoonFencer.class, enemies, groups));
             case 9:

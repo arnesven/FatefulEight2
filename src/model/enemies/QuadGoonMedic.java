@@ -37,7 +37,7 @@ public class QuadGoonMedic extends QuadGoonEnemy {
 
     private static class MedicSprite extends LoopingSprite {
         public MedicSprite(Race r) {
-            super("imolator", "enemies.png", 0x9C, 32);
+            super("medic", "enemies.png", 0x9C, 32);
             setFrames(4);
             setColor1(MyColors.BLACK);
             setColor2(MyColors.DARK_PURPLE);

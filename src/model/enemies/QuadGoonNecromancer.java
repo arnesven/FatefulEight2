@@ -1,6 +1,5 @@
 package model.enemies;
 
-import model.enemies.behaviors.MeleeAttackBehavior;
 import model.enemies.behaviors.SummonSkeletonSpellAttackBehavior;
 import model.races.Race;
 import view.MyColors;
