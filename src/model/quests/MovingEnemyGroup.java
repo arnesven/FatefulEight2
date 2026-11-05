@@ -59,6 +59,14 @@ public class MovingEnemyGroup {
         return null;
     }
 
+    protected int getPathIndex() {
+        return pathIndex;
+    }
+
+    protected List<Point> getPath() {
+        return path;
+    }
+
     public void setOnPath(QuestNode[][] nodeGrid) {
         int x = path.get(pathIndex).x;
         int y = path.get(pathIndex).y;

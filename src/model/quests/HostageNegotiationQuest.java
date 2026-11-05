@@ -3,21 +3,20 @@ package model.quests;
 import model.Model;
 import model.characters.GameCharacter;
 import model.characters.appearance.AdvancedAppearance;
-import model.characters.appearance.DefaultAppearance;
-import model.classes.CharacterClass;
+import model.characters.appearance.CharacterAppearance;
+import model.characters.appearance.SilhouetteAppearance;
 import model.classes.Classes;
 import model.classes.Skill;
 import model.enemies.*;
+import model.journal.PartSevenStoryPart;
 import model.quests.scenes.*;
-import model.races.Race;
 import model.states.DailyEventState;
 import model.states.QuestState;
 import sound.BackgroundMusic;
-import util.MyRandom;
+import util.MyPair;
 import view.MyColors;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
-import view.subviews.AncientCitySubView;
 import view.subviews.PortraitSubView;
 import view.subviews.SubView;
 import view.widget.QuestBackground;
@@ -36,7 +35,7 @@ public class HostageNegotiationQuest extends PastMainQuest {
     private static List<QuestBackground> backgroundSprites = makeBackgroundSprites();
 
     public HostageNegotiationQuest() {
-        super(QUEST_NAME, "", QuestDifficulty.VERY_HARD, new Reward(300, 0),
+        super(QUEST_NAME, "", QuestDifficulty.VERY_HARD, new Reward(500, 0),
                 0, INITIAL_TEXT, ENDING_TEXT);
     }
 
@@ -178,6 +177,11 @@ public class HostageNegotiationQuest extends PastMainQuest {
     @Override
     public BackgroundMusic getMusic() {
         return BackgroundMusic.darkQuestSong;
+    }
+
+    @Override
+    public MyPair<CharacterAppearance, String> getQuestGiver(Model model, PartSevenStoryPart partSevenStoryPart) {
+        return new MyPair<>(new SilhouetteAppearance(), "Resistance Leader");
     }
 
     private static class CheckIfAlarmRaisedSubSection extends ConditionSubScene {

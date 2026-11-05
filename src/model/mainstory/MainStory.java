@@ -166,6 +166,8 @@ public class MainStory implements Serializable {
         map.put(machineQuest.getName(), machineQuest);
         HostageNegotiationQuest hostageQuest = new HostageNegotiationQuest();
         map.put(hostageQuest.getName(), hostageQuest);
+        GangWarsQuest gangWarsQuest = new GangWarsQuest();
+        map.put(gangWarsQuest.getName(), gangWarsQuest);
         return map;
     }
 
