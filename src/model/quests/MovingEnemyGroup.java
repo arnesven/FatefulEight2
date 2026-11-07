@@ -11,7 +11,7 @@ import java.util.List;
 
 public class MovingEnemyGroup {
     private final List<Enemy> enemies;
-    private final List<Point> path;
+    private List<Point> path;
     private final String name;
     private int pathIndex;
     private ChooseNode node;
@@ -88,5 +88,10 @@ public class MovingEnemyGroup {
 
     public String getName() {
         return name;
+    }
+
+    public void resetPath(List<Point> points) {
+        path = points;
+        pathIndex = 0;
     }
 }

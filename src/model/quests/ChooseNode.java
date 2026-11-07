@@ -33,7 +33,7 @@ public class ChooseNode extends QuestJunction {
     public void drawYourself(Model model, int xPos, int yPos) {
         model.getScreenHandler().register(SPRITE.getName(), new Point(xPos, yPos), SPRITE, 1);
         if (hasEnemies()) {
-            enemyGroups.get(enemyGroups.size()-1).drawYourself(model.getScreenHandler(), new Point(xPos, yPos));
+            enemyGroups.getLast().drawYourself(model.getScreenHandler(), new Point(xPos, yPos));
         }
         if (poof != null) {
             model.getScreenHandler().register(poof.getName(), new Point(xPos, yPos), poof);
