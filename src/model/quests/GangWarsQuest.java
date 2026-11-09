@@ -7,6 +7,8 @@ import model.classes.Skill;
 import model.combat.CombatAdvantage;
 import model.enemies.PirateEnemy;
 import model.enemies.QuadGoonBrawler;
+import model.enemies.QuadGoonFencer;
+import model.enemies.QuadGoonMesmer;
 import model.journal.PartSevenStoryPart;
 import model.quests.scenes.ArrowlessEdge;
 import model.states.QuestState;
@@ -15,10 +17,14 @@ import util.MyLists;
 import util.MyPair;
 import util.MyRandom;
 import view.MyColors;
+import view.combat.CombatTheme;
+import view.combat.TownCombatTheme;
+import view.sprites.CharSprite;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
 import view.subviews.ArrowMenuSubView;
 import view.subviews.QuestSubView;
+import view.widget.QuestBackground;
 
 import java.awt.*;
 import java.util.*;
@@ -48,6 +54,8 @@ public class GangWarsQuest extends PastMainQuest {
     private List<GangWarsStrategicJunction> strategicBuildings;
     private List<MovingEnemyGroup> quadForces;
     private List<MovingEnemyGroup> resistanceFighters;
+    private List<QuestBackground> decorations;
+    private List<QuestBackground> background = makeBackground();
 
 
     public GangWarsQuest() {
@@ -63,6 +71,24 @@ public class GangWarsQuest extends PastMainQuest {
     @Override
     public MainQuest copy() {
         return new GangWarsQuest();
+    }
+
+    @Override
+    public CombatTheme getCombatTheme() {
+        return new TownCombatTheme(); // TODO: Change to ancient city combat theme.
+    }
+
+    @Override
+    public List<QuestBackground> getBackgroundSprites() {
+        return background;
+    }
+
+    @Override
+    protected void resetQuest() {
+        super.resetQuest();
+        decorations = new ArrayList<>();
+        decorations.add(new QuestBackground(new Point(3, 9), CharSprite.make('2', MyColors.ORANGE)));
+        decorations.add(new QuestBackground(new Point(4, 9), CharSprite.make('3', MyColors.PURPLE)));
     }
 
     @Override
@@ -117,15 +143,20 @@ public class GangWarsQuest extends PastMainQuest {
         }
 
         quadForces = new ArrayList<>();
-        quadForces.add(new OneWayMovingEnemyGroup("Quad Forces", List.of(new QuadGoonBrawler('A')),
+        quadForces.add(new QuadMovementGroup("Quad Forces", List.of(new QuadGoonBrawler('A')),
                 List.of(new Point(3, 2), new Point(2, 2), new Point(2, 1), new Point(1, 1))));
-        quadForces.getFirst().setOnPath(nodeGrid);
+        quadForces.getLast().setOnPath(nodeGrid);
+        quadForces.add(new QuadMovementGroup("Quad Forces", List.of(new QuadGoonMesmer('A')),
+                        List.of(new Point(STRATEGIC_BUILDINGS.get(1).getLocation()))));
+        quadForces.getLast().setOnPath(nodeGrid);
+        quadForces.add(new QuadMovementGroup("Quad Forces", List.of(new QuadGoonFencer('A')),
+                List.of(new Point(STRATEGIC_BUILDINGS.get(3).getLocation()))));
+        quadForces.getLast().setOnPath(nodeGrid);
 
         resistanceFighters = new ArrayList<>();
         resistanceFighters.add(new ResistanceMovementGroup("Resistance Fighters",
                 List.of(new PirateEnemy('A')),
-                List.of(new Point(1, 6), new Point(2, 6), new Point(3, 6),
-                        new Point(4, 6), new Point(5, 6), new Point(7, 6))));
+                List.of(new Point(2, 6))));
         resistanceFighters.getFirst().setOnPath(nodeGrid);
 
         // So there's an exit
@@ -154,18 +185,69 @@ public class GangWarsQuest extends PastMainQuest {
         return BackgroundMusic.strongholdSong;
     }
 
-    private void moveGroup(Model model, QuestState state, MovingEnemyGroup group) {
+    @Override
+    public List<QuestBackground> getDecorations() {
+        return decorations;
+    }
+
+    private boolean moveGroup(Model model, QuestState state, MovingEnemyGroup group) {
         ChooseNode node = group.getNode();
         QuestEdge edge = group.getEdgeToMoveTo(model, state, nodeGrid);
         if (edge != null && edge.getNode() instanceof ChooseNode) {
             GangWarStreetJunction destination = ((GangWarStreetJunction) edge.getNode());
             node.removeEnemyGroup(group);
             QuestSubView.animateAvatarAlongEdge(state, node.getPosition(), edge, group.getSprite());
+            if ((group instanceof ResistanceMovementGroup && destination.hasEnemies()) ||
+                (group instanceof QuadMovementGroup && destination.hasResistanceFighters())) {
+
+                if (destination instanceof GangWarsStrategicJunction gws) {
+                    state.println("The " + gws.name + " is under assault!");
+                } else {
+                    state.println("Fighting erupts on the streets between the Quad forces and the Resistance!");
+                }
+                if (MyRandom.flipCoin()) { // group is wiped out // TODO: Make something more sophisticated
+                    group.setDefeated(true);
+                    if (group instanceof ResistanceMovementGroup) {
+                        state.println("The Resistance Fighters are victorious!");
+                    } else {
+                        state.println("The Quad Forces are victorious!");
+                    }
+                    model.getLog().waitForAnimationToFinish();
+                    return false;
+                }
+
+
+                if (group instanceof ResistanceMovementGroup) {
+                    state.println("The Resistance Fighters are victorious!");
+                    destination.defeatAllEnemies();
+                    destination.clearEnemyGroups();
+                } else {
+                    state.println("The Quad Forces are victorious!");
+                    MyLists.forEach(destination.resistanceFighters, rf -> rf.setDefeated(true));
+                    destination.resistanceFighters.clear();
+                }
+                model.getLog().waitForAnimationToFinish();
+            }
             destination.addEnemyGroup(group);
             group.setNode(destination);
-            // TODO: If quad forces and resistance fighters in same space, they fight...
             destination.possiblyClaim(state, group);
+            if (questFailedOrSuccess()) {
+                return true;
+            }
         }
+        return false;
+    }
+
+    private boolean questFailedOrSuccess() {
+        return questIsSuccessful() || questIsFailed();
+    }
+
+    private boolean questIsFailed() {
+        return MyLists.all(strategicBuildings, sb -> !sb.isResistanceControlled());
+    }
+
+    private boolean questIsSuccessful() {
+        return MyLists.all(strategicBuildings, GangWarsStrategicJunction::isResistanceControlled);
     }
 
     public void moveQuadAndResistanceGroups(Model model, QuestState state) {
@@ -175,15 +257,26 @@ public class GangWarsQuest extends PastMainQuest {
         groupsToMove.addAll(resistanceFighters);
         Collections.shuffle(groupsToMove);
         for (MovingEnemyGroup group : groupsToMove) {
-            moveGroup(model, state, group);
+            if (moveGroup(model, state, group)) {
+                return; // Quest failed or succeeded
+            }
         }
+        quadForces.removeIf(MovingEnemyGroup::isDefeated);
+        resistanceFighters.removeIf(MovingEnemyGroup::isDefeated);
         state.setCursorEnabled(true);
+    }
+
+    private void setControlNumbers() {
+        int resistanceControlled = MyLists.intAccumulate(strategicBuildings, sb -> sb.isResistanceControlled() ? 1 : 0);
+        int quadControlled = MyLists.intAccumulate(strategicBuildings, sb -> sb.isResistanceControlled() ? 0 : 1);
+
+        decorations.get(0).sprite = CharSprite.make((resistanceControlled + "").charAt(0), MyColors.ORANGE);
+        decorations.get(1).sprite = CharSprite.make((quadControlled + "").charAt(0), MyColors.PURPLE);
     }
 
     private class GangWarStreetJunction extends ChooseNode {
 
         private List<ResistanceMovementGroup> resistanceFighters = new ArrayList<>();
-
         public GangWarStreetJunction(int col, int row, List<QuestEdge> questEdges) {
             super(col, row, questEdges);
         }
@@ -227,6 +320,18 @@ public class GangWarsQuest extends PastMainQuest {
         }
 
         @Override
+        public QuestEdge run(Model model, QuestState state) {
+            QuestEdge edgeToReturn = super.run(model, state);
+            if (questIsSuccessful()) {
+                return new QuestEdge(getSuccessEndingNode());
+            }
+            if (questIsFailed()) {
+                return new QuestEdge(getFailEndingNode());
+            }
+            return edgeToReturn;
+        }
+
+        @Override
         protected boolean preRunHook(Model model, QuestState state) {
             if (hasEnemies()) {
                 if (runCombat(model, state, CombatAdvantage.Neither)) {
@@ -244,6 +349,9 @@ public class GangWarsQuest extends PastMainQuest {
             }
 
             moveQuadAndResistanceGroups(model, state);
+            if (questFailedOrSuccess()) {
+                return true; // Quest is over.
+            }
 
             if (hasEnemies()) {
                 if (runCombat(model, state, CombatAdvantage.Enemies)) {
@@ -259,17 +367,16 @@ public class GangWarsQuest extends PastMainQuest {
                     }
                 }
             }
-            // TODO: Check if quest is failed or successful
             return false;
         }
 
         public void possiblyClaim(QuestState state, MovingEnemyGroup group) { }
-    }
 
+    }
     private class GangWarsStrategicJunction extends GangWarStreetJunction {
-        private static final Sprite32x32 QUAD_CONTROL_SPRITE = new Sprite32x32("quadcontroljunc", "quest.png", 0x13,
+        private static final Sprite32x32 QUAD_CONTROL_SPRITE = new Sprite32x32("quadcontroljunc", "quest.png", 0x1C,
                 MyColors.PURPLE, MyColors.PURPLE, MyColors.GRAY, MyColors.BROWN);
-        private static final Sprite32x32 RESISTANCE_CONTROL_SPRITE = new Sprite32x32("quadcontroljunc", "quest.png", 0x13,
+        private static final Sprite32x32 RESISTANCE_CONTROL_SPRITE = new Sprite32x32("quadcontroljunc", "quest.png", 0x1C,
                 MyColors.ORANGE, MyColors.ORANGE, MyColors.GRAY, MyColors.BROWN);
         private final String name;
         private boolean resistanceControl;
@@ -288,6 +395,8 @@ public class GangWarsQuest extends PastMainQuest {
             if (!resistanceControl) {
                 state.println("You've claimed the " + name + " Strategic Building for the Resistance!");
                 resistanceControl = true;
+                setControlNumbers();
+                return questIsSuccessful();
             }
             return false;
         }
@@ -298,11 +407,13 @@ public class GangWarsQuest extends PastMainQuest {
                 if (!resistanceControl) {
                     state.println("The Resistance has taken control of the " + name + " Strategic Building!");
                     resistanceControl = true;
+                    setControlNumbers();
                 }
             } else { // Quad Forces
                 if (resistanceControl) {
                     state.println("The Quad Forces has taken control of the " + name + " Strategic Building!");
                     resistanceControl = false;
+                    setControlNumbers();
                 }
             }
         }
@@ -317,7 +428,10 @@ public class GangWarsQuest extends PastMainQuest {
                 sprite = QUAD_CONTROL_SPRITE;
             }
             model.getScreenHandler().register(sprite.getName(), new Point(xPos, yPos), sprite, 1);
+        }
 
+        public boolean isResistanceControlled() {
+            return resistanceControl;
         }
 
         @Override
@@ -325,5 +439,38 @@ public class GangWarsQuest extends PastMainQuest {
             return "Strategic Building - " + (resistanceControl ? "Resistance " : "Quad ") + " controlled. " +
                     super.getDescription(model);
         }
+    }
+
+    private List<QuestBackground> makeBackground() {
+        List<QuestBackground> result = PastMainQuest.makeTopRowBackground();
+        Sprite32x32 centralBuildingLeft = new Sprite32x32("centralBuildingLeft", "past_foreground.png", 0x14,
+                MyColors.BLACK, MyColors.PEACH, MyColors.DARK_RED, MyColors.GRAY);
+        result.set(3, new QuestBackground(new Point(3, 0), centralBuildingLeft));
+        Sprite32x32 centralBuildingRight = new Sprite32x32("centralBuildingRight", "past_foreground.png", 0x15,
+                MyColors.BLACK, MyColors.PEACH, MyColors.DARK_RED, MyColors.BLACK);
+        result.set(4, new QuestBackground(new Point(4, 0), centralBuildingRight));
+
+        Sprite32x32 street = new Sprite32x32("street", "world_foreground.png", 0x02, MyColors.GRAY,
+                MyColors.BLACK, MyColors.GRAY_RED, MyColors.GRAY);
+        Sprite32x32 bldgLowerWithStreet = new Sprite32x32("streetWithBldgLower", "world_foreground.png", 0x02, MyColors.GRAY,
+                MyColors.BLACK, MyColors.GRAY_RED, List.of(new Sprite32x32("tratBldgLower", "past_foreground.png", 0x10,
+                MyColors.BLACK, MyColors.PEACH, MyColors.DARK_RED, MyColors.BLACK)));
+        Sprite32x32 bldgUpperWithStreet = new Sprite32x32("streetWithBldgUpper", "world_foreground.png", 0x02, MyColors.GRAY,
+                MyColors.BLACK, MyColors.GRAY_RED, List.of(new Sprite32x32("tratBldgUpper", "past_foreground.png", 0x00,
+                MyColors.BLACK, MyColors.PEACH, MyColors.DARK_RED, MyColors.BLACK)));
+        for (int y = 0; y < 8; ++y) {
+            for (int x = 0; x < 8; ++x) {
+                Point p = new Point(x, y);
+                Point below = new Point(x, y + 1);
+                if (MyLists.any(STRATEGIC_BUILDINGS, bldg -> bldg.getLocation().equals(p))) {
+                    result.add(new QuestBackground(p, bldgLowerWithStreet));
+                } else if (MyLists.any(STRATEGIC_BUILDINGS, bldg -> bldg.getLocation().equals(below))) {
+                    result.add(new QuestBackground(p, bldgUpperWithStreet));
+                } else if (y > 0) {
+                    result.add(new QuestBackground(new Point(x, y), street));
+                }
+            }
+        }
+        return result;
     }
 }

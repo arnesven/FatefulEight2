@@ -5,6 +5,7 @@ import model.combat.CombatAdvantage;
 import model.enemies.Enemy;
 import model.states.CombatEvent;
 import model.states.QuestState;
+import util.MyLists;
 import util.MyRandom;
 import view.MyColors;
 import view.sprites.SmokeBallAnimation;
@@ -128,5 +129,9 @@ public class ChooseNode extends QuestJunction {
             }
             state.println("You cannot move there.");
         } while (true);
+    }
+
+    public void defeatAllEnemies() {
+        MyLists.forEach(enemyGroups, mg -> mg.setDefeated(true));
     }
 }

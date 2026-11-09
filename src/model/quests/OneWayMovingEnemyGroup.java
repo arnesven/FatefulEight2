@@ -8,7 +8,7 @@ import model.states.QuestState;
 import java.awt.*;
 import java.util.List;
 
-public class OneWayMovingEnemyGroup extends MovingEnemyGroup {
+public abstract class OneWayMovingEnemyGroup extends MovingEnemyGroup {
     public OneWayMovingEnemyGroup(String name, List<Enemy> enemies, List<Point> path) {
         super(name, enemies, path);
     }

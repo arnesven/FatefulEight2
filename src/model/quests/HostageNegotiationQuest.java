@@ -346,13 +346,7 @@ public class HostageNegotiationQuest extends PastMainQuest {
     }
 
     private static List<QuestBackground> makeBackgroundSprites() {
-        List<QuestBackground> result = new ArrayList<>();
-        Sprite bldgLower = new Sprite32x32("bldglower", "past_foreground.png", 0x13,
-                MyColors.BLACK, MyColors.BEIGE, MyColors.DARK_GRAY, MyColors.GRAY);
-
-        for (int i = 0; i < 8; ++i) {
-            result.add(new QuestBackground(new Point(i, 0), bldgLower));
-        }
+        List<QuestBackground> result = PastMainQuest.makeTopRowBackground();
 
         Sprite door = new Sprite32x32("bldgdoor", "dungeon.png", 0x10,
                 MyColors.DARK_RED, MyColors.PEACH, MyColors.RED, MyColors.BLACK);
