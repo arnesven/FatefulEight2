@@ -11,6 +11,7 @@ import model.quests.scenes.SoloSkillCheckSubScene;
 import model.states.QuestState;
 import sound.BackgroundMusic;
 import view.MyColors;
+import view.combat.MansionTheme;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
 import view.subviews.QuestSubView;
@@ -309,7 +310,7 @@ public class TroubleInTheLibraryQuest extends MainQuest {
     }
 
     private void addChooseNode(QuestNode[][] nodeGrid, int x, int y, List<QuestEdge> questEdges) {
-        nodeGrid[x][y] = new ChooseNode(x, y, questEdges) {
+        nodeGrid[x][y] = new ChooseNode(x, y, new MansionTheme(), questEdges) {
             @Override
             protected boolean preRunHook(Model model, QuestState state) {
                 if (hasEnemies()) {

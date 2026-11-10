@@ -26,6 +26,7 @@ import util.MyRandom;
 import util.MyStrings;
 import view.LogView;
 import view.MyColors;
+import view.combat.DungeonTheme;
 import view.sprites.Sprite32x32;
 import view.subviews.PortraitSubView;
 import view.subviews.QuestSubView;
@@ -199,7 +200,7 @@ public class EscapeTheDungeonQuest extends MainQuest {
         if (y > 2) {
             finalY++;
         }
-        nodeGrid[x][y] = new ChooseNode(x, finalY, questEdges) {
+        nodeGrid[x][y] = new ChooseNode(x, finalY, new DungeonTheme(), questEdges) {
             @Override
             protected boolean preRunHook(Model model, QuestState state) {
                 if (hasEnemies()) {

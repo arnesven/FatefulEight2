@@ -8,6 +8,7 @@ import model.states.QuestState;
 import util.MyLists;
 import util.MyRandom;
 import view.MyColors;
+import view.combat.CombatTheme;
 import view.sprites.SmokeBallAnimation;
 import view.sprites.Sprite32x32;
 import view.combat.MansionTheme;
@@ -19,11 +20,13 @@ import java.util.List;
 public class ChooseNode extends QuestJunction {
     private static final Sprite32x32 SPRITE = new Sprite32x32("choosenode", "quest.png", 0x03,
             MyColors.BLACK, MyColors.WHITE, MyColors.GRAY, MyColors.BROWN);
+    private final CombatTheme combatTheme;
     private List<MovingEnemyGroup> enemyGroups;
     private SmokeBallAnimation poof = null;
 
-    public ChooseNode(int col, int row, List<QuestEdge> questEdges) {
+    public ChooseNode(int col, int row, CombatTheme combatTheme, List<QuestEdge> questEdges) {
         super(col, row);
+        this.combatTheme = combatTheme;
         for (QuestEdge edge : questEdges) {
             connectTo(edge);
         }
@@ -93,7 +96,7 @@ public class ChooseNode extends QuestJunction {
             }
         }
         state.println("You encounter a group of " + groupName + "!");
-        CombatEvent combat = new CombatEvent(model, enemies, new MansionTheme(), advantage);
+        CombatEvent combat = new CombatEvent(model, enemies, combatTheme, advantage);
         combat.run(model);
         state.transitionToQuestView(model);
         for (MovingEnemyGroup group : enemyGroups) {

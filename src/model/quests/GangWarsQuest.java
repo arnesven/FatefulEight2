@@ -3,7 +3,6 @@ package model.quests;
 import model.Model;
 import model.characters.appearance.CharacterAppearance;
 import model.characters.appearance.SilhouetteAppearance;
-import model.classes.Skill;
 import model.combat.CombatAdvantage;
 import model.enemies.PirateEnemy;
 import model.enemies.QuadGoonBrawler;
@@ -17,6 +16,7 @@ import util.MyLists;
 import util.MyPair;
 import util.MyRandom;
 import view.MyColors;
+import view.combat.AncientCityCombatTheme;
 import view.combat.CombatTheme;
 import view.combat.TownCombatTheme;
 import view.sprites.CharSprite;
@@ -75,7 +75,7 @@ public class GangWarsQuest extends PastMainQuest {
 
     @Override
     public CombatTheme getCombatTheme() {
-        return new TownCombatTheme(); // TODO: Change to ancient city combat theme.
+        return new AncientCityCombatTheme();
     }
 
     @Override
@@ -278,7 +278,7 @@ public class GangWarsQuest extends PastMainQuest {
 
         private List<ResistanceMovementGroup> resistanceFighters = new ArrayList<>();
         public GangWarStreetJunction(int col, int row, List<QuestEdge> questEdges) {
-            super(col, row, questEdges);
+            super(col, row, new AncientCityCombatTheme(), questEdges);
         }
 
         @Override
