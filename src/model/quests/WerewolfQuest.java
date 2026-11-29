@@ -249,7 +249,7 @@ public class WerewolfQuest extends Quest {
             }
             if (toReturn == getSuccessEdge()) {
                 state.println("The moon is going down. As the moonlight fades " +
-                        "Sandra turns back into human form and falls asleep?");
+                        "Sandra turns back into human form and falls asleep.");
             }
             return toReturn;
         }

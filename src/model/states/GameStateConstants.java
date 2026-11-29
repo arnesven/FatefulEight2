@@ -160,7 +160,7 @@ public interface GameStateConstants {
             "Peterson",
             "Quix",
             "Roseblossom",
-            "Samuelesen",
+            "Samuelsen",
             "Schiffer",
             "Sharptooth",
             "Sjanic",

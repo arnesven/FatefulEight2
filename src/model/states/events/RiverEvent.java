@@ -43,8 +43,7 @@ public abstract class RiverEvent extends DailyEventState {
         if (levitate && levitateSpell != null) {
             print("Would you like to attempt to levitate the party across the river? (Y/N) ");
             if (yesNoInput()) {
-                levitatedAcross = true;
-                levitateAcross(model, levitateSpell);
+                levitatedAcross = levitateAcross(model, levitateSpell);
                 return;
             }
         }
@@ -52,65 +51,31 @@ public abstract class RiverEvent extends DailyEventState {
         doRiverEvent(model);
     }
 
-    private void levitateAcross(Model model, Spell levitateSpell) {
-        List<GameCharacter> charsToLevitate = new ArrayList<>(model.getParty().getPartyMembers());
-
-        GameCharacter caster = model.getParty().getPartyMember(0);
-        while (!charsToLevitate.isEmpty()) { // FEATURE: Subview which shows which chars are on what side.
-            println("There are still " + charsToLevitate.size() + " party member(s) to levitate across the river.");
-            GameCharacter target;
-            do {
-                print("Who do you want to levitate across the river? ");
-                target = model.getParty().partyMemberInput(model, this, charsToLevitate.get(0));
-                if (charsToLevitate.contains(target)) {
-                    break;
-                } else {
-                    println(target.getName() + " is already on the other side of the river.");
-                }
-            } while (true);
+    private boolean levitateAcross(Model model, Spell levitateSpell) {
+        do {
+            GameCharacter caster = model.getParty().getPartyMember(0);
             print("Who do you want to cast the levitate spell? ");
             caster = model.getParty().partyMemberInput(model, this, caster);
+            println(caster.getFirstName() + " attempts to levitate the party across the river.");
             boolean success = levitateSpell.castYourself(model, this, caster);
-            String targetName = target.getFirstName();
             if (!success) {
-                int roll = MyRandom.rollD10();
-                partyMemberSay(caster, "Oops!");
-                if (target == caster) {
-                    targetName = himOrHer(target.getGender()) + "self";
-                }
-                if (roll < 5) {
-                    fallIntoRiver(model, target, caster.getFirstName() + " drops " + target.getFirstName() +
-                            " into the river! " + target.getFirstName() + " attempts to swim across!");
-                    charsToLevitate.remove(target);
-                } else if (roll > 8) {
-                    println(caster.getFirstName() + " drops " + targetName +
-                            " in the shallows on the other side of the river. " +
-                            target.getFirstName() + " wades ashore.");
-                    charsToLevitate.remove(target);
-                } else {
+                if (model.getParty().size() > 1) {
+                    partyMemberSay(caster, "Oops!");
+                    GameCharacter target = model.getParty().getRandomPartyMember(caster);
+                    String targetName = target.getName();
+                    if (target == caster) {
+                        targetName = himOrHer(target.getGender()) + "self";
+                    }
                     println(caster.getFirstName() + " drops " + targetName +
                             " in the shallows on this side of the river.");
                     partyMemberSay(target, "Well, I'm completely soaked and I still haven't crossed the river.");
                 }
             } else {
-                println(caster.getFirstName() + " successfully moved " + targetName + " through the air and " +
-                        heOrShe(target.getGender()) + " is gently set down on the other side of the river.");
-                charsToLevitate.remove(target);
-                model.getParty().partyMemberSay(model, target, List.of("Whoa!", "Oh my goodness.",
-                        "Did you see that? I was flying!", "I'm a flying " + target.getCharClass().getFullName().toLowerCase() + "!",
-                        "I'm a flying " + target.getRace().getName().toLowerCase() + "!",
-                        "That was fantastic.", "Magical...", "Light as a feather..."));
-                partyMemberSay(target, "Whoa!");
+                return true;
             }
-            if (caster.isDead()) {
-                charsToLevitate.remove(caster);
-            }
-            if (target.isDead()) {
-                charsToLevitate.remove(target);
-            }
-        }
-        println("The entire party has been levitated across!");
-        leaderSay("Good job team!");
+            print("Do you want to keep trying to levitate the party across the river? (Y/N) ");
+        } while (yesNoInput());
+        return false;
     }
 
     private Spell getLevitateSpell(Model model) {
