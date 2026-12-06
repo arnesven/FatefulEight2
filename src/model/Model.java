@@ -414,6 +414,7 @@ public class Model {
 
     public void setInCombat(boolean b) {
         inCombat = b;
+        setMenuLock(b);
     }
 
     public void setMenuLock(boolean lock) {
