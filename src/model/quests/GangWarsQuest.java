@@ -4,10 +4,7 @@ import model.Model;
 import model.characters.appearance.CharacterAppearance;
 import model.characters.appearance.SilhouetteAppearance;
 import model.combat.CombatAdvantage;
-import model.enemies.PirateEnemy;
-import model.enemies.QuadGoonBrawler;
-import model.enemies.QuadGoonFencer;
-import model.enemies.QuadGoonMesmer;
+import model.enemies.*;
 import model.journal.PartSevenStoryPart;
 import model.quests.scenes.ArrowlessEdge;
 import model.states.QuestState;
@@ -20,6 +17,7 @@ import view.combat.AncientCityCombatTheme;
 import view.combat.CombatTheme;
 import view.combat.TownCombatTheme;
 import view.sprites.CharSprite;
+import view.sprites.DustCloudSprite;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
 import view.subviews.ArrowMenuSubView;
@@ -143,19 +141,19 @@ public class GangWarsQuest extends PastMainQuest {
         }
 
         quadForces = new ArrayList<>();
-        quadForces.add(new QuadMovementGroup("Quad Forces", List.of(new QuadGoonBrawler('A')),
+        quadForces.add(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(1234),
                 List.of(new Point(3, 2), new Point(2, 2), new Point(2, 1), new Point(1, 1))));
         quadForces.getLast().setOnPath(nodeGrid);
-        quadForces.add(new QuadMovementGroup("Quad Forces", List.of(new QuadGoonMesmer('A')),
+        quadForces.add(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(4321),
                         List.of(new Point(STRATEGIC_BUILDINGS.get(1).getLocation()))));
         quadForces.getLast().setOnPath(nodeGrid);
-        quadForces.add(new QuadMovementGroup("Quad Forces", List.of(new QuadGoonFencer('A')),
+        quadForces.add(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(333),
                 List.of(new Point(STRATEGIC_BUILDINGS.get(3).getLocation()))));
         quadForces.getLast().setOnPath(nodeGrid);
 
         resistanceFighters = new ArrayList<>();
         resistanceFighters.add(new ResistanceMovementGroup("Resistance Fighters",
-                List.of(new PirateEnemy('A')),
+                makeResistanceFighterGroup(),
                 List.of(new Point(2, 6))));
         resistanceFighters.getFirst().setOnPath(nodeGrid);
 
@@ -163,6 +161,25 @@ public class GangWarsQuest extends PastMainQuest {
         nodeGrid[1][7].connectTo(new QuestEdge(getFailEndingNode()));
 
         return juncs;
+    }
+
+    private List<Enemy> makeResistanceFighterGroup() {
+        List<Enemy> result = new ArrayList<>(List.of(
+                new PirateEnemy('A'), new PirateEnemy('A'),
+                new PirateEnemy('A'), new PirateEnemy('A'),
+                new PirateEnemy('A'), new PirateEnemy('A'),
+                new PirateEnemy('A'), new PirateEnemy('A'))); // TODO: Make something nicer
+        return result;
+    }
+
+    private List<Enemy> makeQuadGoonGroup(int seed) {
+        List<Enemy> result = new ArrayList<>(List.of(
+                new QuadGoonBrawler('B'), new QuadGoonBrawler('B'),
+                new QuadGoonHunter('A'), new QuadGoonHunter('A'),
+                new QuadGoonImolator('C'), new QuadGoonImolator('C'),
+                new QuadGoonMesmer('D'), new QuadGoonMesmer('D')));
+        Collections.shuffle(result, new Random(seed));
+        return result;
     }
 
     private GangWarsStrategicBuilding getStrategicPosition(Point gridPoint) {
@@ -199,23 +216,33 @@ public class GangWarsQuest extends PastMainQuest {
             QuestSubView.animateAvatarAlongEdge(state, node.getPosition(), edge, group.getSprite());
             if ((group instanceof ResistanceMovementGroup && destination.hasEnemies()) ||
                 (group instanceof QuadMovementGroup && destination.hasResistanceFighters())) {
-
                 if (destination instanceof GangWarsStrategicJunction gws) {
                     state.println("The " + gws.name + " is under assault!");
                 } else {
                     state.println("Fighting erupts on the streets between the Quad forces and the Resistance!");
                 }
-                if (MyRandom.flipCoin()) { // group is wiped out // TODO: Make something more sophisticated
+                boolean groupDefeated = false;
+                do {
+                    MovingEnemyGroup opponentGroup = destination.getGroup();
+                    if (opponentGroup == null) {
+                        break;
+                    }
+                    groupDefeated = !group.doAbstractedCombat(opponentGroup);
+                    if (opponentGroup.isDefeated()) {
+                        destination.removeEnemyGroup(opponentGroup);
+                    }
+                } while (!groupDefeated);
+
+                if (groupDefeated) {
                     group.setDefeated(true);
                     if (group instanceof ResistanceMovementGroup) {
-                        state.println("The Resistance Fighters are victorious!");
-                    } else {
                         state.println("The Quad Forces are victorious!");
+                    } else {
+                        state.println("The Resistance Fighters are victorious!");
                     }
                     model.getLog().waitForAnimationToFinish();
                     return false;
                 }
-
 
                 if (group instanceof ResistanceMovementGroup) {
                     state.println("The Resistance Fighters are victorious!");
@@ -284,9 +311,15 @@ public class GangWarsQuest extends PastMainQuest {
         @Override
         public String getDescription(Model model) {
             if (!hasResistanceFighters()) {
-                return super.getDescription(model);
+                if (hasEnemies()) {
+                    return "Combat Quad Forces (" + super.getNumberOfEnemies() + " left)";
+                }
             }
-            return "Lead Resistance Fighters";
+            return "Lead Resistance Fighters (" + numberOfResistanceFighters() + " left)";
+        }
+
+        private int numberOfResistanceFighters() {
+            return MyLists.intAccumulate(resistanceFighters, rfg -> rfg.getEnemies().size());
         }
 
         @Override
@@ -372,6 +405,15 @@ public class GangWarsQuest extends PastMainQuest {
 
         public void possiblyClaim(QuestState state, MovingEnemyGroup group) { }
 
+        public MovingEnemyGroup getGroup() {
+            if (hasResistanceFighters()) {
+                return resistanceFighters.getFirst();
+            }
+            if (hasEnemies()) {
+                return super.getEnemies().getFirst();
+            }
+            return null;
+        }
     }
     private class GangWarsStrategicJunction extends GangWarStreetJunction {
         private static final Sprite32x32 QUAD_CONTROL_SPRITE = new Sprite32x32("quadcontroljunc", "quest.png", 0x1C,

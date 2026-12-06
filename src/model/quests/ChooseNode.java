@@ -16,6 +16,7 @@ import view.combat.MansionTheme;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.SequencedCollection;
 
 public class ChooseNode extends QuestJunction {
     private static final Sprite32x32 SPRITE = new Sprite32x32("choosenode", "quest.png", 0x03,
@@ -34,7 +35,7 @@ public class ChooseNode extends QuestJunction {
     }
 
     @Override
-    public void drawYourself(Model model, int xPos, int yPos) {
+    public synchronized void drawYourself(Model model, int xPos, int yPos) {
         model.getScreenHandler().register(SPRITE.getName(), new Point(xPos, yPos), SPRITE, 1);
         if (hasEnemies()) {
             enemyGroups.getLast().drawYourself(model.getScreenHandler(), new Point(xPos, yPos));
@@ -72,11 +73,11 @@ public class ChooseNode extends QuestJunction {
         return false;
     }
 
-    public void addEnemyGroup(MovingEnemyGroup movingEnemyGroup) {
+    public synchronized void addEnemyGroup(MovingEnemyGroup movingEnemyGroup) {
         this.enemyGroups.add(movingEnemyGroup);
     }
 
-    public void removeEnemyGroup(MovingEnemyGroup group) {
+    public synchronized void removeEnemyGroup(MovingEnemyGroup group) {
         enemyGroups.remove(group);
     }
 
@@ -136,5 +137,13 @@ public class ChooseNode extends QuestJunction {
 
     public void defeatAllEnemies() {
         MyLists.forEach(enemyGroups, mg -> mg.setDefeated(true));
+    }
+
+    protected int getNumberOfEnemies() {
+        return MyLists.intAccumulate(enemyGroups, eg -> eg.getEnemies().size());
+    }
+
+    protected List<MovingEnemyGroup> getEnemies() {
+        return enemyGroups;
     }
 }

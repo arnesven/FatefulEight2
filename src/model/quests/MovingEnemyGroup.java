@@ -3,6 +3,7 @@ package model.quests;
 import model.Model;
 import model.enemies.Enemy;
 import model.states.QuestState;
+import util.MyRandom;
 import view.ScreenHandler;
 import view.sprites.Sprite;
 
@@ -93,5 +94,33 @@ public class MovingEnemyGroup {
     public void resetPath(List<Point> points) {
         path = points;
         pathIndex = 0;
+    }
+
+    /**
+     * Runs a "mini combat" between the groups.
+     * In each round, kill one enemy belonging to either group.
+     * The killing is proportional to the size of each group.
+     * E.g. if 9 enemies faces 1, they will have a 90% chance of killing
+     * the single opponent in the first round.
+     * @param other, the other group.
+     * @return true if this group is victorious, false otherwise
+     */
+    public boolean doAbstractedCombat(MovingEnemyGroup other) {
+        while (!enemies.isEmpty() && !other.enemies.isEmpty()) {
+            int killRoll = MyRandom.randInt(enemies.size() + other.enemies.size());
+            if (killRoll < enemies.size()) {
+                System.out.println("One of " + other.name + " killed.");
+                other.enemies.remove(MyRandom.randInt(other.enemies.size()));
+            } else {
+                System.out.println("One of " + name + " killed.");
+                enemies.remove(MyRandom.randInt(enemies.size()));
+            }
+        }
+        if (enemies.size() > other.enemies.size()) {
+            other.setDefeated(true);
+            return true;
+        }
+        setDefeated(true);
+        return false;
     }
 }
