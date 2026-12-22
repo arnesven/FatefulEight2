@@ -32,7 +32,6 @@ import java.util.List;
 
 public class OrcRaidEvent extends DailyEventState {
     private boolean didFlee = false;
-    private CombatEvent combat;
 
     public OrcRaidEvent(Model model) {
         super(model);
@@ -57,16 +56,14 @@ public class OrcRaidEvent extends DailyEventState {
             for (int i = 0; i < numberOfOrcs; ++i) {
                 enemies.add(new OrcWarrior('A'));
             }
-            this.combat = new CombatEvent(model, enemies, model.getCurrentHex().getCombatTheme(), CombatAdvantage.Neither);
             List<GameCharacter> allies = new ArrayList<>();
             int numberOfMilitias = MyRandom.randInt(2, 4);
             for (int i = 0; i < numberOfMilitias; ++i) {
                 GameCharacter militia = generateMilitia();
                 allies.add(militia);
             }
-            combat.addAllies(allies);
-            combat.run(model);
-            if (combat.fled()) {
+            runCombat(enemies, model.getCurrentHex().getCombatTheme(), CombatAdvantage.Neither, allies);
+            if (haveFledCombat() || didUseEscapeSpell()) {
                 return;
             }
             if (model.getParty().isWipedOut()) {
@@ -121,6 +118,6 @@ public class OrcRaidEvent extends DailyEventState {
 
     @Override
     public boolean haveFledCombat() {
-        return didFlee || (combat != null && combat.fled());
+        return didFlee || haveFledCombat();
     }
 }
