@@ -11,16 +11,12 @@ import model.states.QuestState;
 import sound.BackgroundMusic;
 import util.MyLists;
 import util.MyPair;
-import util.MyRandom;
 import view.MyColors;
 import view.combat.AncientCityCombatTheme;
 import view.combat.CombatTheme;
-import view.combat.TownCombatTheme;
 import view.sprites.CharSprite;
-import view.sprites.DustCloudSprite;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
-import view.subviews.ArrowMenuSubView;
 import view.subviews.QuestSubView;
 import view.widget.QuestBackground;
 
@@ -54,6 +50,7 @@ public class GangWarsQuest extends PastMainQuest {
     private List<MovingEnemyGroup> resistanceFighters;
     private List<QuestBackground> decorations;
     private List<QuestBackground> background = makeBackground();
+    private int round;
 
 
     public GangWarsQuest() {
@@ -84,6 +81,7 @@ public class GangWarsQuest extends PastMainQuest {
     @Override
     protected void resetQuest() {
         super.resetQuest();
+        round = 0;
         decorations = new ArrayList<>();
         decorations.add(new QuestBackground(new Point(3, 9), CharSprite.make('2', MyColors.ORANGE)));
         decorations.add(new QuestBackground(new Point(4, 9), CharSprite.make('3', MyColors.PURPLE)));
@@ -141,21 +139,17 @@ public class GangWarsQuest extends PastMainQuest {
         }
 
         quadForces = new ArrayList<>();
-        quadForces.add(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(1234),
+        addQuadGroup(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(1234),
                 List.of(new Point(3, 2), new Point(2, 2), new Point(2, 1), new Point(1, 1))));
-        quadForces.getLast().setOnPath(nodeGrid);
-        quadForces.add(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(4321),
+        addQuadGroup(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(4321),
                         List.of(new Point(STRATEGIC_BUILDINGS.get(1).getLocation()))));
-        quadForces.getLast().setOnPath(nodeGrid);
-        quadForces.add(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(333),
+        addQuadGroup(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(333),
                 List.of(new Point(STRATEGIC_BUILDINGS.get(3).getLocation()))));
-        quadForces.getLast().setOnPath(nodeGrid);
 
         resistanceFighters = new ArrayList<>();
-        resistanceFighters.add(new ResistanceMovementGroup("Resistance Fighters",
+        addResistanceGroup(new ResistanceMovementGroup("Resistance Fighters",
                 makeResistanceFighterGroup(),
                 List.of(new Point(2, 6))));
-        resistanceFighters.getFirst().setOnPath(nodeGrid);
 
         // So there's an exit
         nodeGrid[1][7].connectTo(new QuestEdge(getFailEndingNode()));
@@ -163,13 +157,22 @@ public class GangWarsQuest extends PastMainQuest {
         return juncs;
     }
 
+    private void addResistanceGroup(ResistanceMovementGroup group) {
+        resistanceFighters.add(group);
+        group.setOnPath(nodeGrid);
+    }
+
+    private void addQuadGroup(QuadMovementGroup group) {
+        quadForces.add(group);
+        group.setOnPath(nodeGrid);
+    }
+
     private List<Enemy> makeResistanceFighterGroup() {
-        List<Enemy> result = new ArrayList<>(List.of(
-                new PirateEnemy('A'), new PirateEnemy('A'),
-                new PirateEnemy('A'), new PirateEnemy('A'),
-                new PirateEnemy('A'), new PirateEnemy('A'),
-                new PirateEnemy('A'), new PirateEnemy('A'))); // TODO: Make something nicer
-        return result;
+        return new ArrayList<>(List.of(
+                new ResistanceFighterEnemy('A'), new ResistanceFighterEnemy('A'),
+                new ResistanceFighterEnemy('A'), new ResistanceFighterEnemy('A'),
+                new ResistanceFighterEnemy('A'), new ResistanceFighterEnemy('A'),
+                new ResistanceFighterEnemy('A'), new ResistanceFighterEnemy('A')));
     }
 
     private List<Enemy> makeQuadGoonGroup(int seed) {
@@ -179,6 +182,23 @@ public class GangWarsQuest extends PastMainQuest {
                 new QuadGoonImolator('C'), new QuadGoonImolator('C'),
                 new QuadGoonMesmer('D'), new QuadGoonMesmer('D')));
         Collections.shuffle(result, new Random(seed));
+        return result;
+    }
+
+    private List<Enemy> makeEliteQuadGroup() {
+        List<Enemy> result = new ArrayList<>();
+        result.addFirst(new QuadGoonJuggernaught('B'));
+        result.addFirst(new QuadGoonJuggernaught('B'));
+        result.addFirst(new QuadGoonJuggernaught('B'));
+        result.add(new QuadGoonMedic('A'));
+        result.add(new QuadGoonImolator('C'));
+        result.add(new QuadGoonImolator('C'));
+        result.add(new QuadGoonImolator('C'));
+        result.add(new QuadGoonImolator('C'));
+        result.add(new QuadGoonMedic('A'));
+        result.add(new QuadGoonJuggernaught('B'));
+        result.add(new QuadGoonJuggernaught('B'));
+        result.add(new QuadGoonJuggernaught('B'));
         return result;
     }
 
@@ -382,6 +402,9 @@ public class GangWarsQuest extends PastMainQuest {
             }
 
             moveQuadAndResistanceGroups(model, state);
+            increaseRound();
+            spawnNewGroups(state);
+
             if (questFailedOrSuccess()) {
                 return true; // Quest is over.
             }
@@ -401,6 +424,34 @@ public class GangWarsQuest extends PastMainQuest {
                 }
             }
             return false;
+        }
+
+        private void increaseRound() {
+            round += 1;
+        }
+
+        private void spawnNewGroups(QuestState state) {
+            if (round % 18 == 15) {
+                state.println("An elite Quad Unit has appeared on the streets.");
+                addQuadGroup(new QuadMovementGroup("Quad Forces", makeEliteQuadGroup(),
+                        List.of(new Point(4, 0), new Point(4, 1), new Point(5, 1),
+                                new Point(5, 2), new Point(5, 3), new Point(4, 3),
+                                new Point(3, 3), new Point(3, 4), new Point(3, 5),
+                                new Point(3, 6), new Point(2, 6))));
+
+            } else if (round % 6 == 3) {
+                state.println("More Quad Forces have appeared on the streets.");
+                addQuadGroup(new QuadMovementGroup("Quad Forces", makeQuadGoonGroup(1234),
+                        List.of(new Point(3, 0), new Point(3, 1), new Point(3, 2),
+                                new Point(3, 3), new Point(4, 3))));
+
+            } else if (round % 6 == 0) {
+                state.println("More Resistance Fighters have appeared on the streets.");
+                addResistanceGroup(new ResistanceMovementGroup("Resistance Fighters",
+                        makeResistanceFighterGroup(),
+                        List.of(new Point(4, 7), new Point(4, 6), new Point(4, 5),
+                                new Point(4, 4), new Point(4, 3))));
+            }
         }
 
         public void possiblyClaim(QuestState state, MovingEnemyGroup group) { }

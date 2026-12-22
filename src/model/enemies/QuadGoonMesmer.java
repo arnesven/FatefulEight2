@@ -1,7 +1,6 @@
 package model.enemies;
 
 import model.enemies.behaviors.IllusionSpellAttackBehavior;
-import model.enemies.behaviors.MeleeAttackBehavior;
 import model.races.Race;
 import view.MyColors;
 import view.sprites.LoopingSprite;
@@ -41,7 +40,7 @@ public class QuadGoonMesmer extends QuadGoonEnemy {
         return 2;
     }
 
-    private class MesmerSprite extends LoopingSprite {
+    private static class MesmerSprite extends LoopingSprite {
         public MesmerSprite(MyColors skinColor, MyColors hairColor) {
             super("mesmer", "enemies.png", 0x146, 32);
             setFrames(4);

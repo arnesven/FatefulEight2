@@ -3,11 +3,9 @@ package model.enemies;
 import model.Model;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.PirateLoot;
-import model.races.Race;
-import model.states.events.PirateShipEvent;
 import util.MyRandom;
 import view.MyColors;
-import view.sprites.LoopingSprite;
+import view.sprites.PirateEnemySprite;
 import view.sprites.Sprite;
 
 public class PirateEnemy extends HumanoidEnemy {
@@ -56,15 +54,4 @@ public class PirateEnemy extends HumanoidEnemy {
         return 17;
     }
 
-    private static class PirateEnemySprite extends LoopingSprite {
-
-        public PirateEnemySprite(MyColors color) {
-            super("pirate", "enemies.png", 0xE0, 32, 32);
-            setColor1(MyColors.BLACK);
-            setColor2(color);
-            setColor3(MyRandom.sample(Race.getAllRaces()).getColor());
-            setColor4(MyColors.LIGHT_GRAY);
-            setFrames(4);
-        }
-    }
 }

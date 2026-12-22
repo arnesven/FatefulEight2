@@ -14,7 +14,7 @@ import java.util.List;
 
 public class ResistanceMovementGroup extends OneWayMovingEnemyGroup {
 
-    private static final int DIFFICULTY_TO_LEAD = 5; // TODO: Probably more, like 10
+    private static final int DIFFICULTY_TO_LEAD = 10;
 
     public ResistanceMovementGroup(String name, List<Enemy> enemies, List<Point> points) {
         super(name, enemies, points);
@@ -40,6 +40,8 @@ public class ResistanceMovementGroup extends OneWayMovingEnemyGroup {
             state.waitForReturnSilently(true);
             this.resetPath(ResistanceMovementGroup.makePathToStrategicBuilding(this.getNode().getPosition(),
                     bldgs.get(selectedAction[0]).getLocation()));
+        } else {
+            state.println("The Resistance Fighters decline to follow your orders.");
         }
     }
 
