@@ -389,7 +389,8 @@ public class CombatEvent extends DailyEventState {
     }
 
     private void checkForOpportunityAttacks(Model model) {
-        for (GameCharacter backMover : backMovers) {
+        for (GameCharacter backMover : MyLists.filter(backMovers,
+                gc -> model.getParty().getBackRow().contains(gc))) {
             SkillCheckResult result = model.getParty().doSkillCheckWithReRoll(model, this, backMover, Skill.Acrobatics, 7, 0, 0);
             if (result.isSuccessful()) {
                 println(backMover.getFirstName() + " avoided opportunity attack while moving back.");
