@@ -89,6 +89,7 @@ public class CheckOnHorsesNode extends DailyActionNode {
                         subjectAndVerb = "horses look";
                     }
                     println("Your " + subjectAndVerb + " briefly at you, then return" + singleS + " to grazing.");
+                    break;
 
                 default: // GOOD
                     subjectAndVerb += " ignore";

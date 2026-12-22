@@ -279,7 +279,7 @@ public class CraftItemState extends GameState {
         salvageView.setMinAndMax(min, max);
     }
 
-    private int materialsFromSalvage(int cost, int modifiedRoll) {
+    public static int materialsFromSalvage(int cost, int modifiedRoll) {
         return Math.max(0, (cost + modifiedRoll - 5) / 5);
     }
 
