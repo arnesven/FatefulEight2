@@ -11,6 +11,7 @@ import model.characters.appearance.CharacterAppearance;
 import model.combat.abilities.*;
 import model.combat.conditions.*;
 import model.enemies.Enemy;
+import model.enemies.behaviors.EnemyAttackBehavior;
 import model.items.*;
 import model.items.accessories.Accessory;
 import model.items.accessories.HigherTierAccessory;
@@ -701,11 +702,11 @@ public class GameCharacter extends Combatant {
         equipment.transferToParty(party.getInventory());
     }
 
-    public void getAttackedBy(Enemy enemy, Model model, CombatEvent combatEvent) {
-        boolean isPhysicalAttack = enemy.getAttackBehavior().isPhysicalAttack();
+    public void getAttackedBy(Enemy enemy, Model model, CombatEvent combatEvent, EnemyAttackBehavior behavior) {
+        boolean isPhysicalAttack = behavior.isPhysicalAttack();
         combatEvent.blockSneakAttackFor(this);
-        combatEvent.addSpecialEffect(this, enemy.getStrikeEffect());
-        MyPair<Integer, Boolean> pair = enemy.calculateBaseDamage(model.getParty().getBackRow().contains(this));
+        combatEvent.addSpecialEffect(this, behavior.getStrikeEffect());
+        MyPair<Integer, Boolean> pair = enemy.calculateBaseDamage(model.getParty().getBackRow().contains(this), behavior);
         int damage = Math.max(0, pair.first + model.getSettings().getGameDifficulty().ordinal() - 1);
         Damage dmg = isPhysicalAttack ? new PhysicalDamage(damage) : new MagicDamage(damage);
         boolean critical = pair.second;
@@ -713,13 +714,13 @@ public class GameCharacter extends Combatant {
             combatEvent.addFloatyText(this, CombatSubView.EVADE_TEXT);
             combatEvent.println(getFirstName() + " evaded " + enemy.getName() + "'s attack! ");
             model.getTutorial().evading(model);
-            if (!enemy.getAttackBehavior().canAttackBackRow()) {
+            if (!behavior.canAttackBackRow()) {
                 RiposteCombatAction.doRiposte(model, combatEvent, this, enemy);
             }
             combatEvent.getStatistics().addToAvoidedDamage(damage);
             return;
         }
-        SoundEffects.playSound(enemy.getAttackBehavior().getSound());
+        SoundEffects.playSound(behavior.getSound());
         if ((checkForBlock(enemy) && isPhysicalAttack)) {
             combatEvent.addFloatyText(this, CombatSubView.BLOCK_TEXT);
             combatEvent.println(getFirstName() + " blocked " + enemy.getName() + "'s attack!");

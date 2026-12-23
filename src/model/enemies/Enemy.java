@@ -161,12 +161,12 @@ public abstract class Enemy extends Combatant {
 
     public abstract CombatLoot getLoot(Model model);
 
-    public MyPair<Integer, Boolean> calculateBaseDamage(boolean isRanged) {
-        int damage = combatBehavior.calculateDamage(this, isRanged);
+    public MyPair<Integer, Boolean> calculateBaseDamage(boolean isRanged, EnemyAttackBehavior behavior) {
+        int damage = behavior.calculateDamage(this, isRanged);
         if (hasCondition(WeakenCondition.class)) {
             damage = Math.max(0, damage - 2);
         }
-        if (combatBehavior.isCriticalHit()) {
+        if (behavior.isCriticalHit()) {
             damage = damage + 2;
             return new MyPair<>(damage, true);
         }

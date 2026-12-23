@@ -9,6 +9,7 @@ import model.combat.loot.CombatLoot;
 import model.combat.Combatant;
 import model.combat.loot.NoCombatLoot;
 import model.enemies.Enemy;
+import model.enemies.behaviors.EnemyAttackBehavior;
 import model.states.CombatEvent;
 import sound.BackgroundMusic;
 import sound.ClientSoundManager;
@@ -90,7 +91,7 @@ public class NPCCombatEvent extends CombatEvent {
         } else if (damage.getAmount() > 0) {
             CharacterWrappedEnemy enemy = new CharacterWrappedEnemy(damager, damage.getAmount());
             int hpBefore = enemy.getHP();
-            ((GameCharacter)target).getAttackedBy(enemy, getModel(), this);
+            ((GameCharacter)target).getAttackedBy(enemy, getModel(), this, enemy.getAttackBehavior());
             target.addToHP(enemy.getHP() - hpBefore);
         }
     }
@@ -140,7 +141,7 @@ public class NPCCombatEvent extends CombatEvent {
         }
 
         @Override
-        public MyPair<Integer, Boolean> calculateBaseDamage(boolean isRanged) {
+        public MyPair<Integer, Boolean> calculateBaseDamage(boolean isRanged, EnemyAttackBehavior behavior) {
             return new MyPair<>(damageDealt, false);
         }
     }

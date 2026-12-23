@@ -15,8 +15,7 @@ public class TutorialCombatFormationDialog extends SubChapterHelpDialog {
             "Formation is configured each combat round. If however, there are more than twice " +
             "as many enemies than living characters in the front row, the party will be overrun, and " +
             "all characters are moved to the front.\n\n" +
-            "Moving to the back row once combat has begun will provoke an attack of opportunity. " +
-            "Attacks of opportunity inflict 1 damage on the character unless they pass an Acrobatics 7 " +
+            "Moving to the back row once combat has begun will provoke an attack of opportunity from a random enemy unless the character passes an Acrobatics 7 " +
             "skill check.\n\n" +
             "The party's default configuration can be set from the Party Menu.";
 

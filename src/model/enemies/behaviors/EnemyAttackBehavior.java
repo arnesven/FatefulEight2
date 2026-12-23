@@ -22,7 +22,7 @@ public abstract class EnemyAttackBehavior implements Serializable {
     }
 
     public void performAttack(Model model, Enemy enemy, GameCharacter target, CombatEvent combatEvent) {
-        target.getAttackedBy(enemy, model, combatEvent);
+        target.getAttackedBy(enemy, model, combatEvent, this);
     }
 
     public RunOnceAnimationSprite getStrikeEffect() {

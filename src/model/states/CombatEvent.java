@@ -24,6 +24,8 @@ import model.characters.GameCharacter;
 import model.classes.Skill;
 import model.classes.SkillCheckResult;
 import model.enemies.*;
+import model.enemies.behaviors.MeleeAttackBehavior;
+import model.enemies.behaviors.OpportunityAttackBehavior;
 import model.items.spells.EscapeSpell;
 import sound.BackgroundMusic;
 import sound.ClientSoundManager;
@@ -395,9 +397,15 @@ public class CombatEvent extends DailyEventState {
             if (result.isSuccessful()) {
                 println(backMover.getFirstName() + " avoided opportunity attack while moving back.");
             } else {
-                println(backMover.getFirstName() + " took 1 damage from opportunity attack while moving to back row.");
-                backMover.addToHP(-1);
-                addFloatyDamage(backMover, 1, DamageValueEffect.STANDARD_DAMAGE);
+                List<Enemy> opportunists = MyLists.filter(enemies, e -> e.getAttackBehavior() instanceof MeleeAttackBehavior);
+                Collections.shuffle(opportunists);
+                List<Enemy> nonMelee = MyLists.filter(enemies, e -> !(opportunists.contains(e)));
+                Collections.shuffle(nonMelee);
+                opportunists.addAll(nonMelee);
+
+                Enemy opportunist = opportunists.getFirst();
+                println( backMover.getFirstName() + "'s movement to the back provokes an opportunity attack from " + opportunist.getName() + ".");
+                new OpportunityAttackBehavior().performAttack(model, opportunist, backMover, this);
             }
         }
     }

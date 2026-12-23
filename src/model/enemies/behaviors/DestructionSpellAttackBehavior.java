@@ -21,7 +21,7 @@ public class DestructionSpellAttackBehavior extends SpellAttackBehavior {
         for (GameCharacter t : targets) {
             combat.print(t.getName() + " was struck by the blast. ");
             combat.addSpecialEffect(t, new MagmaBlastEffectSprite());
-            t.getAttackedBy(enemy, model, combat);
+            t.getAttackedBy(enemy, model, combat, this);
         }
     }
 }
