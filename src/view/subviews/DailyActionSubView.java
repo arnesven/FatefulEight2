@@ -5,7 +5,6 @@ import model.SteppingMatrix;
 import model.characters.GameCharacter;
 import model.states.dailyaction.AdvancedDailyActionState;
 import model.states.dailyaction.DailyActionNode;
-import util.Arithmetics;
 import view.combat.GrassCombatTheme;
 import view.sprites.AvatarSprite;
 import view.sprites.CombatCursorSprite;
@@ -14,7 +13,6 @@ import view.sprites.Sprite;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
@@ -163,23 +161,30 @@ public abstract class DailyActionSubView extends AvatarSubView {
     private boolean tryFindOrthoPath(AvatarSprite avatar, Point from, Point to, boolean dryRun) {
         int maxY = Math.max(from.y, to.y);
         int minY = Math.min(from.y, to.y);
-        //int currentColumn = from.x;
-        int freeColumn = -1;
 
-        int maxX = Math.max(from.x, to.x);
-        int minX = Math.min(from.x, to.x);
-        for (int currentColumn = minX; currentColumn <= maxX && freeColumn == -1; ++currentColumn) {
+        int freeColumn = -1;
+        for (int currentColumn = from.x; currentColumn < 8; currentColumn++) {
             if (isFreeColumn(currentColumn, minY, maxY)) {
                 freeColumn = currentColumn;
+                break;
+            }
+        }
+        int freeColumn2 = -1;
+        for (int currentColumn = from.x; currentColumn >= 0; currentColumn--) {
+            if (isFreeColumn(currentColumn, minY, maxY)) {
+                freeColumn2 = currentColumn;
+                break;
             }
         }
 
-        int tries = 0;
-        for (int currentColumn = maxX; tries < 8 && freeColumn == -1; currentColumn = Arithmetics.incrementWithWrap(currentColumn, 8)) {
-            if (isFreeColumn(currentColumn, minY, maxY)) {
-                freeColumn = currentColumn;
+        if (freeColumn == -1 && freeColumn2 >= 0) {
+            freeColumn = freeColumn2;
+        } else if (freeColumn >= 0 && freeColumn2 >= 0) {
+            double xDistance = Math.abs(freeColumn - from.x) + Math.abs(to.x - freeColumn);
+            double xDistance2 = Math.abs(freeColumn2 - from.x) + Math.abs(to.x - freeColumn2);
+            if (xDistance2 < xDistance) {
+                freeColumn = freeColumn2;
             }
-            tries++;
         }
 
         if (freeColumn >= 0) {
