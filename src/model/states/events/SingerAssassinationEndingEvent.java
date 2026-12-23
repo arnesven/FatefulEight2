@@ -6,10 +6,10 @@ import model.characters.appearance.AdvancedAppearance;
 import model.classes.Classes;
 import model.classes.Skill;
 import model.classes.SkillCheckResult;
-import model.combat.conditions.CowardlyCondition;
 import model.enemies.BodyGuardEnemy;
 import model.enemies.Enemy;
 import model.enemies.FormerPartyMemberEnemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.enemies.behaviors.KnockDownAttackBehavior;
 import model.races.HumanRace;
 import model.races.Race;
@@ -214,13 +214,13 @@ public class SingerAssassinationEndingEvent extends AssassinationEndingEvent {
     }
 
 
-    protected void addConditionsToVictimEnemy(Model model, AssassinationDestinationTask task,
-                                              FormerPartyMemberEnemy enemy, List<Enemy> companions,
-                                              int victimFleeChance, boolean isOutside) {
+    protected void setFleeBehaviorOnVictim(Model model, AssassinationDestinationTask task,
+                                           FormerPartyMemberEnemy enemy, List<Enemy> companions,
+                                           int victimFleeChance, boolean isOutside) {
         if (bodyguardRemoved) {
-            super.addConditionsToVictimEnemy(model, task, enemy, companions, victimFleeChance, isOutside);
+            super.setFleeBehaviorOnVictim(model, task, enemy, companions, victimFleeChance, isOutside);
         } else {
-            enemy.addCondition(new CowardlyCondition(companions));
+            enemy.setFleeBehavior(new CowardFleeBehavior(companions));
         }
     }
 

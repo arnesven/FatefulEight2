@@ -217,6 +217,7 @@ public class CombatEvent extends DailyEventState {
                 checkForOpportunityAttacks(model);
             }
             triggerConditions(model);
+            checkForEnemyRetreats(model);
         }
     }
 
@@ -611,6 +612,12 @@ public class CombatEvent extends DailyEventState {
         combs.addAll(combatMatrix.getElementList());
         for (Combatant comb : combs) {
             comb.conditionsEndOfCombatRoundTrigger(model, this);
+        }
+    }
+
+    private void checkForEnemyRetreats(Model model) {
+        for (Enemy e : new ArrayList<>(enemies)) {
+            e.checkForRetreat(model, this);
         }
     }
 

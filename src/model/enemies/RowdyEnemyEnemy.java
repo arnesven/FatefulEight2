@@ -3,12 +3,12 @@ package model.enemies;
 import model.Model;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.NoCombatLoot;
-import model.combat.conditions.RowdyCondition;
+import model.enemies.behaviors.FleeAtFirstBloodBehavior;
 
 public abstract class RowdyEnemyEnemy extends Enemy {
     public RowdyEnemyEnemy(char enemyGroup, String name) {
         super(enemyGroup, name);
-        this.addCondition(new RowdyCondition());
+        this.setFleeBehavior(new FleeAtFirstBloodBehavior());
     }
 
     @Override

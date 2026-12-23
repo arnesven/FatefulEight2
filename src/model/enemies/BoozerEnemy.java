@@ -1,5 +1,6 @@
 package model.enemies;
 
+import model.enemies.behaviors.FleeIfHealthLowerThanBehavior;
 import model.races.Race;
 import view.sprites.Sprite;
 
@@ -10,6 +11,7 @@ public class BoozerEnemy extends MuggerEnemy {
         super(b);
         setName("Boozer");
         this.sprite = new MuggerSprite(r);
+        setFleeBehavior(new FleeIfHealthLowerThanBehavior(3));
     }
 
 

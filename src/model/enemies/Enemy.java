@@ -6,7 +6,9 @@ import model.Model;
 import model.combat.conditions.*;
 import model.combat.loot.CombatLoot;
 import model.enemies.behaviors.EnemyAttackBehavior;
+import model.enemies.behaviors.EnemyFleeBehavior;
 import model.enemies.behaviors.MeleeAttackBehavior;
+import model.enemies.behaviors.NeverFleeBehavior;
 import model.states.CombatEvent;
 import util.MyLists;
 import view.sprites.CombatCursorSprite;
@@ -31,12 +33,14 @@ public abstract class Enemy extends Combatant {
     private final char enemyGroup;
     private EnemyAttackBehavior combatBehavior;
     private String name;
+    private EnemyFleeBehavior fleeBehavior;
 
     public Enemy(char enemyGroup, String name, EnemyAttackBehavior combatBehavior) {
         this.enemyGroup = enemyGroup;
         this.name = name;
         this.setCurrentHp(getMaxHP());
         this.combatBehavior = combatBehavior;
+        fleeBehavior = new NeverFleeBehavior();
     }
 
     public Enemy(char group, String name) {
@@ -224,6 +228,16 @@ public abstract class Enemy extends Combatant {
 
     public boolean isFearless() {
         return false;
+    }
+
+    public void setFleeBehavior(EnemyFleeBehavior fleeBehavior) {
+        this.fleeBehavior = fleeBehavior;
+    }
+
+    public void checkForRetreat(Model model, CombatEvent combatEvent) {
+        if (getsCombatTurn() && fleeBehavior.doesRetreatFromCombat(model, combatEvent, this)) {
+            combatEvent.retreatEnemy(this);
+        }
     }
 
     private static class KillAnimation extends RunOnceAnimationSprite {

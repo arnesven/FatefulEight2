@@ -8,11 +8,11 @@ import model.characters.appearance.FacialExpression;
 import model.classes.Classes;
 import model.classes.Skill;
 import model.classes.SkillCheckResult;
-import model.combat.conditions.CowardlyCondition;
-import model.combat.conditions.RoutedCondition;
 import model.enemies.BodyGuardEnemy;
 import model.enemies.Enemy;
 import model.enemies.FormerPartyMemberEnemy;
+import model.enemies.behaviors.CowardFleeBehavior;
+import model.enemies.behaviors.RoutedFleeBehavior;
 import model.items.puzzletube.DwarvenPuzzleConstants;
 import model.items.puzzletube.DwarvenPuzzleTube;
 import model.items.puzzletube.FindPuzzleDestinationTask;
@@ -183,7 +183,7 @@ public abstract class GeneralInteractionEvent extends DailyEventState {
             randomSayIfPersonality(PersonalityTrait.greedy, List.of(getModel().getParty().getLeader()), 
                     "Hah! Easy money!", FacialExpression.wicked);
         } else if (strat == ProvokedStrategy.FIGHT_IF_ADVANTAGE) {
-            if (CowardlyCondition.goodGuysHasTheAdvantage(getModel(), this, makeEnemyTeam(victimChar, companions),
+            if (CowardFleeBehavior.goodGuysHasTheAdvantage(getModel(), this, makeEnemyTeam(victimChar, companions),
                     getModel().getParty().getPartyMembers())) {
                 portraitSay("I would fight you... but uh... Well, I just don't want to.");
                 if (!giveOptionToAttack(victimChar, companions, strat)) {
@@ -272,7 +272,7 @@ public abstract class GeneralInteractionEvent extends DailyEventState {
                 println("The " + victim + " is enraged and stomps off.");
             }
         } else if (strat == ProvokedStrategy.FIGHT_IF_ADVANTAGE &&
-                CowardlyCondition.goodGuysHasTheAdvantage(getModel(), this, makeEnemyTeam(victimChar, companions),
+                CowardFleeBehavior.goodGuysHasTheAdvantage(getModel(), this, makeEnemyTeam(victimChar, companions),
                         getModel().getParty().getPartyMembers())) {
             portraitSay("I would fight you... but uh... Well, I just don't want to.");
             if (!giveOptionToAttack(victimChar, companions, strat)) {
@@ -348,9 +348,9 @@ public abstract class GeneralInteractionEvent extends DailyEventState {
         List<Enemy> enemies = makeEnemyTeam(victimChar, companions);
         for (Enemy e : enemies) {
             if (combStrat == ProvokedStrategy.ALWAYS_ESCAPE) {
-                e.addCondition(new RoutedCondition());
+                e.setFleeBehavior(new RoutedFleeBehavior());
             } else if (combStrat == ProvokedStrategy.FIGHT_IF_ADVANTAGE) {
-                e.addCondition(new CowardlyCondition(enemies));
+                e.setFleeBehavior(new CowardFleeBehavior(enemies));
             }
         }
         runCombat(enemies);

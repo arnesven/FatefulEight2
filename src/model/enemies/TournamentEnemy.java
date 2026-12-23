@@ -4,6 +4,7 @@ import model.Model;
 import model.characters.GameCharacter;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.NoCombatLoot;
+import model.enemies.behaviors.FleeIfHealthLowerThanBehavior;
 import model.states.CombatEvent;
 import model.states.GameState;
 import view.sprites.Sprite;
@@ -15,6 +16,7 @@ public class TournamentEnemy extends HumanoidEnemy {
         super('A', basedOnChar.getName());
         this.innerChar = basedOnChar;
         setCurrentHp(getMaxHP());
+        setFleeBehavior(new FleeIfHealthLowerThanBehavior(3));
     }
 
     @Override

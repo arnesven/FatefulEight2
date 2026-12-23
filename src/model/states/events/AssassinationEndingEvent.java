@@ -5,9 +5,9 @@ import model.characters.GameCharacter;
 import model.characters.PersonalityTrait;
 import model.classes.Skill;
 import model.classes.SkillChecks;
-import model.combat.conditions.RoutedCondition;
 import model.enemies.Enemy;
 import model.enemies.FormerPartyMemberEnemy;
+import model.enemies.behaviors.RoutedFleeBehavior;
 import model.items.Item;
 import model.items.potions.CommonPoison;
 import model.states.CombatEvent;
@@ -127,7 +127,7 @@ public abstract class AssassinationEndingEvent extends DailyEventState {
                                          boolean addNotoriety) {
         FormerPartyMemberEnemy enemy = new FormerPartyMemberEnemy(victim);
         List<Enemy> companions = getVictimCompanions(model, task, addNotoriety);
-        addConditionsToVictimEnemy(model, task, enemy, companions, victimFleeChance, addNotoriety);
+        setFleeBehaviorOnVictim(model, task, enemy, companions, victimFleeChance, addNotoriety);
         List<Enemy> enemies = new ArrayList<>(List.of(enemy));
         enemies.addAll(companions);
         Collections.shuffle(enemies);
@@ -162,10 +162,10 @@ public abstract class AssassinationEndingEvent extends DailyEventState {
         return ending;
     }
 
-    protected void addConditionsToVictimEnemy(Model model, AssassinationDestinationTask task,
-                                              FormerPartyMemberEnemy enemy, List<Enemy> companions,
-                                              int victimFleeChance, boolean isOutside) {
-        enemy.addCondition(new RoutedCondition(victimFleeChance));
+    protected void setFleeBehaviorOnVictim(Model model, AssassinationDestinationTask task,
+                                           FormerPartyMemberEnemy enemy, List<Enemy> companions,
+                                           int victimFleeChance, boolean isOutside) {
+        enemy.setFleeBehavior(new RoutedFleeBehavior(victimFleeChance));
     }
 
     protected List<Enemy> getVictimCompanions(Model model, AssassinationDestinationTask task, boolean isOutside) {
@@ -177,7 +177,7 @@ public abstract class AssassinationEndingEvent extends DailyEventState {
     }
 
     protected Ending runCombatWithVictimOutside(Model model, AssassinationDestinationTask task, GameCharacter victim, boolean surprise) {
-        return runCombatWithVictim(model, task, victim, surprise, new TownCombatTheme(), RoutedCondition.DEFAULT_ESCAPE_CHANCE, true);
+        return runCombatWithVictim(model, task, victim, surprise, new TownCombatTheme(), RoutedFleeBehavior.DEFAULT_ESCAPE_CHANCE, true);
     }
 
      public Ending layInWait(Model model, AssassinationDestinationTask task) {

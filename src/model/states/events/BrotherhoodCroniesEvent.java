@@ -7,9 +7,9 @@ import model.characters.PersonalityTrait;
 import model.characters.appearance.FacialExpression;
 import model.classes.Classes;
 import model.classes.Skill;
-import model.combat.conditions.CowardlyCondition;
 import model.enemies.BrotherhoodCronyEnemy;
 import model.enemies.Enemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.states.DailyEventState;
 import util.MyLists;
 import util.MyRandom;
@@ -107,7 +107,7 @@ public class BrotherhoodCroniesEvent extends DailyEventState {
         int num = getPersuadeDifficulty(days) - 3;
         for (int i = 0; i < num; ++i) {
             Enemy e = new BrotherhoodCronyEnemy('A');
-            e.addCondition(new CowardlyCondition(enemies));
+            e.setFleeBehavior(new CowardFleeBehavior(enemies));
             enemies.add(e);
         }
         runCombat(enemies);

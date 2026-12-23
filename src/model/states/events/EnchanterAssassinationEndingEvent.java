@@ -1,10 +1,10 @@
 package model.states.events;
 
 import model.Model;
-import model.combat.conditions.CowardlyCondition;
 import model.enemies.AutomatonEnemy;
 import model.enemies.Enemy;
 import model.enemies.FormerPartyMemberEnemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.tasks.AssassinationDestinationTask;
 import view.combat.MansionTheme;
 
@@ -54,12 +54,12 @@ public class EnchanterAssassinationEndingEvent extends AssassinationEndingEvent 
     }
 
     @Override
-    protected void addConditionsToVictimEnemy(Model model, AssassinationDestinationTask task, FormerPartyMemberEnemy enemy,
-                                              List<Enemy> companions, int victimFleeChance, boolean isOutside) {
+    protected void setFleeBehaviorOnVictim(Model model, AssassinationDestinationTask task, FormerPartyMemberEnemy enemy,
+                                           List<Enemy> companions, int victimFleeChance, boolean isOutside) {
         if (!isOutside) {
-            enemy.addCondition(new CowardlyCondition(companions));
+            enemy.setFleeBehavior(new CowardFleeBehavior(companions));
         } else {
-            super.addConditionsToVictimEnemy(model, task, enemy, companions, victimFleeChance, true);
+            super.setFleeBehaviorOnVictim(model, task, enemy, companions, victimFleeChance, true);
         }
     }
 }

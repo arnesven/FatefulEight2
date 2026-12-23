@@ -6,6 +6,7 @@ import model.classes.Classes;
 import model.enemies.BanditArcherEnemy;
 import model.enemies.BanditEnemy;
 import model.enemies.Enemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.horses.Horse;
 import model.horses.HorseHandler;
 import model.races.Race;
@@ -74,6 +75,9 @@ public class BanditEvent extends DailyEventState {
             } else {
                 enemies.add(new BanditEnemy('A'));
             }
+        }
+        for (Enemy e : enemies) {
+            e.setFleeBehavior(new CowardFleeBehavior(enemies));
         }
         return enemies;
     }

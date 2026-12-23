@@ -9,6 +9,7 @@ import model.classes.Skill;
 import model.enemies.Enemy;
 import model.enemies.SoldierEnemy;
 import model.enemies.SoldierLeaderEnemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.items.BlockingItem;
 import model.items.accessories.OffhandItem;
 import model.items.accessories.ShieldItem;
@@ -87,6 +88,9 @@ public class CompanyEvent extends DailyEventState {
             }
             enemies.add(new SoldierLeaderEnemy('B'));
             enemies.add(new SoldierLeaderEnemy('B'));
+            for (Enemy e : enemies) {
+                e.setFleeBehavior(new CowardFleeBehavior(enemies));
+            }
             runCombat(enemies);
             possiblyGetHorsesAfterCombat("soldiers", soldiers);
         } else {

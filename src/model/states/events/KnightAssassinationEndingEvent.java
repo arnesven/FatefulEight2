@@ -17,9 +17,9 @@ public class KnightAssassinationEndingEvent extends AssassinationEndingEvent {
         printQuote(name, "You are making a big mistake. Come on then!");
     }
 
-    protected void addConditionsToVictimEnemy(Model model, AssassinationDestinationTask task,
-                                              FormerPartyMemberEnemy enemy, List<Enemy> companions,
-                                              int victimFleeChance, boolean isOutside) {
+    protected void setFleeBehaviorOnVictim(Model model, AssassinationDestinationTask task,
+                                           FormerPartyMemberEnemy enemy, List<Enemy> companions,
+                                           int victimFleeChance, boolean isOutside) {
         // Don't add the condition
     }
 }

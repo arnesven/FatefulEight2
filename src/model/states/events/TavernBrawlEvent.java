@@ -6,9 +6,9 @@ import model.characters.PersonalityTrait;
 import model.classes.Classes;
 import model.classes.Skill;
 import model.classes.SkillCheckResult;
-import model.combat.conditions.RowdyCondition;
 import model.enemies.BrotherhoodCronyEnemy;
 import model.enemies.Enemy;
+import model.enemies.behaviors.FleeAtFirstBloodBehavior;
 import model.map.HexLocation;
 import model.map.InnLocation;
 import model.map.UrbanLocation;
@@ -155,7 +155,7 @@ public class TavernBrawlEvent extends PersonalityTraitEvent {
         public Brawler() {
             super('B');
             setName("Brawler");
-            addCondition(new RowdyCondition());
+            setFleeBehavior(new FleeAtFirstBloodBehavior());
         }
 
         @Override

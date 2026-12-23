@@ -4,6 +4,7 @@ import model.Model;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.MonsterCombatLoot;
 import model.enemies.behaviors.BleedAttackBehavior;
+import model.enemies.behaviors.FleeIfHealthLowerThanBehavior;
 import view.sprites.Sprite;
 import view.sprites.WolfSprite;
 
@@ -17,6 +18,7 @@ public class WolfEnemy extends BeastEnemy {
         this.health = health;
         this.damage = damage;
         this.setCurrentHp(getMaxHP());
+        setFleeBehavior(new FleeIfHealthLowerThanBehavior(3));
     }
 
     public WolfEnemy(char a) {

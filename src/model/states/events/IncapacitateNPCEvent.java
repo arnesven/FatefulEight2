@@ -4,9 +4,8 @@ import model.Model;
 import model.characters.GameCharacter;
 import model.classes.Skill;
 import model.classes.SkillCheckResult;
-import model.combat.conditions.CowardlyCondition;
-import model.combat.conditions.RoutedCondition;
 import model.enemies.FormerPartyMemberEnemy;
+import model.enemies.behaviors.RoutedFleeBehavior;
 import model.items.Item;
 import model.items.potions.BeerPotion;
 import model.items.potions.IntoxicatingPotion;
@@ -280,7 +279,7 @@ public class IncapacitateNPCEvent extends DailyEventState {
     private void attack(Model model) {
         model.getLog().waitForAnimationToFinish();
         FormerPartyMemberEnemy enemy = new FormerPartyMemberEnemy(npc);
-        enemy.addCondition(new RoutedCondition());
+        enemy.setFleeBehavior(new RoutedFleeBehavior());
         runCombat(List.of(enemy));
         setCurrentTerrainSubview(model);
         if (enemy.isDead()) {

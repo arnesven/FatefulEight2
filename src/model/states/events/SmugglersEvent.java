@@ -7,21 +7,17 @@ import model.characters.GameCharacter;
 import model.characters.PersonalityTrait;
 import model.characters.appearance.AdvancedAppearance;
 import model.characters.appearance.CharacterAppearance;
-import model.characters.appearance.RandomAppearance;
 import model.classes.Classes;
 import model.combat.CombatAdvantage;
-import model.combat.conditions.CowardlyCondition;
 import model.enemies.Enemy;
 import model.enemies.SmugglerEnemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.items.Equipment;
 import model.items.accessories.GrayRing;
-import model.items.accessories.HeavyRing;
 import model.items.clothing.ScaleArmor;
 import model.items.potions.LethalPoison;
-import model.items.weapons.Glaive;
 import model.items.weapons.TwoHandedSword;
 import model.map.TownLocation;
-import model.races.AllRaces;
 import util.MyLists;
 import util.MyRandom;
 import util.MyStrings;
@@ -155,7 +151,7 @@ public class SmugglersEvent extends LetterOnTheStreetEvent {
             enemies.add(new SmugglerEnemy('A'));
         }
         for (Enemy e : enemies) {
-            e.addCondition(new CowardlyCondition(enemies));
+            e.setFleeBehavior(new CowardFleeBehavior(enemies));
         }
 
         List<GameCharacter> allies = new ArrayList<>();

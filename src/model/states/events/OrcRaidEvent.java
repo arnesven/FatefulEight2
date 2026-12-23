@@ -10,6 +10,7 @@ import model.classes.Classes;
 import model.combat.CombatAdvantage;
 import model.enemies.Enemy;
 import model.enemies.OrcWarrior;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.items.Equipment;
 import model.items.Item;
 import model.items.accessories.HeavyRing;
@@ -61,6 +62,9 @@ public class OrcRaidEvent extends DailyEventState {
             for (int i = 0; i < numberOfMilitias; ++i) {
                 GameCharacter militia = generateMilitia();
                 allies.add(militia);
+            }
+            for (Enemy e : enemies) {
+                e.setFleeBehavior(new CowardFleeBehavior(enemies));
             }
             runCombat(enemies, model.getCurrentHex().getCombatTheme(), CombatAdvantage.Neither, allies);
             if (haveFledCombat() || didUseEscapeSpell()) {

@@ -3,6 +3,7 @@ package model.enemies;
 import model.Model;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.PirateLoot;
+import model.enemies.behaviors.FleeIfHealthLowerThanBehavior;
 import util.MyRandom;
 import view.MyColors;
 import view.sprites.PirateEnemySprite;
@@ -23,6 +24,7 @@ public class PirateEnemy extends HumanoidEnemy {
         damage = MyRandom.randInt(3, 5);
         hp = MyRandom.randInt(5, 10);
         this.setCurrentHp(getMaxHP());
+        setFleeBehavior(new FleeIfHealthLowerThanBehavior(3));
     }
 
     @Override

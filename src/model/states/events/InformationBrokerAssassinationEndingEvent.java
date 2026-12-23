@@ -50,8 +50,8 @@ public class InformationBrokerAssassinationEndingEvent extends AssassinationEndi
     }
 
     @Override
-    protected void addConditionsToVictimEnemy(Model model, AssassinationDestinationTask task, FormerPartyMemberEnemy enemy,
-                                              List<Enemy> companions, int victimFleeChance, boolean isOutside) {
+    protected void setFleeBehaviorOnVictim(Model model, AssassinationDestinationTask task, FormerPartyMemberEnemy enemy,
+                                           List<Enemy> companions, int victimFleeChance, boolean isOutside) {
         // No conditions.
     }
 

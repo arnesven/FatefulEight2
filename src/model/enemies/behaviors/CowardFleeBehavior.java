@@ -1,45 +1,32 @@
-package model.combat.conditions;
+package model.enemies.behaviors;
 
 import model.Model;
 import model.characters.GameCharacter;
-import model.combat.Combatant;
 import model.enemies.Enemy;
 import model.states.CombatEvent;
 import model.states.GameState;
 import util.MyLists;
-import view.GameView;
-import view.MyColors;
-import view.help.ConditionHelpDialog;
-import view.sprites.CharSprite;
-import view.sprites.Sprite;
 
 import java.util.List;
 import java.util.function.Predicate;
 
-public class CowardlyCondition extends Condition {
-    private static final Sprite SPRITE = CharSprite.make((char)(0xD9), MyColors.PINK, MyColors.BLACK, MyColors.CYAN);
+public class CowardFleeBehavior extends EnemyFleeBehavior {
+
     private final List<Enemy> team;
 
-    public CowardlyCondition(List<Enemy> enemies) {
-        super("Cowardly", "CWD");
+    public CowardFleeBehavior(List<Enemy> enemies) {
         this.team = enemies;
     }
 
     @Override
-    protected boolean noCombatTurn() {
+    public boolean doesRetreatFromCombat(Model model, CombatEvent combatEvent, Enemy enemy) {
+        if (goodGuysHasTheAdvantage(model, combatEvent, team, combatEvent.getAllies())) {
+            combatEvent.println(enemy.getName() + " flees from combat!");
+            return true;
+        }
         return false;
     }
 
-    @Override
-    public void endOfCombatRoundTrigger(Model model, GameState state, Combatant comb) {
-        super.endOfCombatRoundTrigger(model, state, comb);
-        if (state instanceof CombatEvent) {
-            if (goodGuysHasTheAdvantage(model, state, team, ((CombatEvent) state).getAllies())) {
-                state.println(comb.getName() + " flees from combat!");
-                ((CombatEvent) state).retreatEnemy(comb);
-            }
-        }
-    }
 
     public static boolean goodGuysHasTheAdvantage(Model model, GameState state, List<Enemy> enemyTeam, List<GameCharacter> allies) {
         return calculatePartyCombatStrength(model, allies) > calculateBadGuyCombatStrength(state, enemyTeam);
@@ -64,21 +51,10 @@ public class CowardlyCondition extends Condition {
         System.out.println("Combat power from allies: " + allies);
         goodGuyCombatPower += MyLists.intAccumulate(
                 MyLists.filter(model.getParty().getPartyMembers(), (GameCharacter gc) ->
-                                (!model.getParty().getBench().contains(gc) && !gc.isDead())),
-        GameCharacter::getCharacterStrength);
+                        (!model.getParty().getBench().contains(gc) && !gc.isDead())),
+                GameCharacter::getCharacterStrength);
         System.out.println("Total combat power: " + goodGuyCombatPower);
         return goodGuyCombatPower;
     }
 
-    @Override
-    public Sprite getSymbol() {
-        return SPRITE;
-    }
-
-    @Override
-    public ConditionHelpDialog getHelpView(GameView view) {
-        return new ConditionHelpDialog(view, this,
-                "An enemy with the Cowardly condition will flee from combat if " +
-                        "the enemy team is less powerful than the party and its allies.");
-    }
 }

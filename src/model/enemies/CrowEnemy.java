@@ -4,6 +4,7 @@ import model.Model;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.SingleItemCombatLoot;
 import model.enemies.behaviors.MeleeAttackBehavior;
+import model.enemies.behaviors.NeverFleeBehavior;
 import model.items.potions.HealthPotion;
 import view.MyColors;
 import view.sprites.LoopingSprite;
@@ -14,6 +15,7 @@ public class CrowEnemy extends BeastEnemy {
 
     public CrowEnemy(char a) {
         super(a, "Pesky Crow", NORMAL, new MeleeAttackBehavior());
+        setFleeBehavior(new NeverFleeBehavior());
     }
 
     @Override

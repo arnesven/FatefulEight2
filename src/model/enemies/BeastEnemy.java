@@ -6,6 +6,7 @@ import model.characters.GameCharacter;
 import model.combat.Combatant;
 import model.combat.Damage;
 import model.enemies.behaviors.EnemyAttackBehavior;
+import model.enemies.behaviors.EnemyFleeBehavior;
 import model.states.CombatEvent;
 import model.states.GameState;
 import util.MyRandom;
@@ -20,6 +21,7 @@ public abstract class BeastEnemy extends Enemy {
     public BeastEnemy(char enemyGroup, String name, int aggressiveness, EnemyAttackBehavior attackBehavior) {
         super(enemyGroup, name, attackBehavior);
         this.aggro = aggressiveness;
+        setFleeBehavior(new BeastFleeBehavior());
     }
 
     public int getAggressiveness() {
@@ -41,15 +43,6 @@ public abstract class BeastEnemy extends Enemy {
             return;
         }
         super.takeCombatTurn(model, combatEvent);
-    }
-
-    @Override
-    public void conditionsEndOfCombatRoundTrigger(Model model, GameState state) {
-        super.conditionsEndOfCombatRoundTrigger(model, state);
-        if (aggro <= NORMAL && state instanceof CombatEvent combat && MyRandom.rollD10() == 10) {
-            state.println("The " + getName() + " has retreated from combat.");
-            combat.retreatEnemy(this);
-        }
     }
 
     public boolean reduceAggressiveness() {
@@ -77,5 +70,16 @@ public abstract class BeastEnemy extends Enemy {
     public void doUponDeath(Model model, CombatEvent combatEvent, GameCharacter killer) {
         super.doUponDeath(model, combatEvent, killer);
         GameStatistics.incrementBeastsKilled();
+    }
+
+    private class BeastFleeBehavior extends EnemyFleeBehavior {
+        @Override
+        public boolean doesRetreatFromCombat(Model model, CombatEvent combatEvent, Enemy enemy) {
+            if (aggro <= NORMAL && MyRandom.rollD10() == 10) {
+                combatEvent.println("The " + getName() + " has retreated from combat.");
+                return true;
+            }
+            return false;
+        }
     }
 }

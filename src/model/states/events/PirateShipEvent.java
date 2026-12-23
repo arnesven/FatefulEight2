@@ -3,6 +3,7 @@ package model.states.events;
 import model.Model;
 import model.enemies.Enemy;
 import model.enemies.PirateEnemy;
+import model.enemies.behaviors.CowardFleeBehavior;
 import model.races.Race;
 import model.states.DailyEventState;
 import util.MyRandom;
@@ -35,6 +36,9 @@ public class PirateShipEvent extends DailyEventState {
         int num = getSuggestedNumberOfEnemies(model, new PirateEnemy('A'));
         for (int i = num; i > 0; --i) {
             result.add(new PirateEnemy('A'));
+        }
+        for (Enemy e : result) {
+            e.setFleeBehavior(new CowardFleeBehavior(result));
         }
         return result;
     }
