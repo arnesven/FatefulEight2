@@ -13,10 +13,6 @@ public class FleeIfHealthLowerThanBehavior extends EnemyFleeBehavior {
 
     @Override
     public boolean doesRetreatFromCombat(Model model, CombatEvent combatEvent, Enemy enemy) {
-        if (enemy.getHP() < threshold) {
-            combatEvent.printQuote(enemy.getName(), "I yield!");
-            return true;
-        }
-        return false;
+        return enemy.getHP() < threshold;
     }
 }

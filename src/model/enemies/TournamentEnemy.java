@@ -4,6 +4,7 @@ import model.Model;
 import model.characters.GameCharacter;
 import model.combat.loot.CombatLoot;
 import model.combat.loot.NoCombatLoot;
+import model.enemies.behaviors.EnemyFleeBehavior;
 import model.enemies.behaviors.FleeIfHealthLowerThanBehavior;
 import model.states.CombatEvent;
 import model.states.GameState;
@@ -16,7 +17,7 @@ public class TournamentEnemy extends HumanoidEnemy {
         super('A', basedOnChar.getName());
         this.innerChar = basedOnChar;
         setCurrentHp(getMaxHP());
-        setFleeBehavior(new FleeIfHealthLowerThanBehavior(3));
+        setFleeBehavior(new YieldIfHealthLowerThanFleeBehavior(3));
     }
 
     @Override
@@ -58,12 +59,18 @@ public class TournamentEnemy extends HumanoidEnemy {
         return new NoCombatLoot();
     }
 
-    @Override
-    public void conditionsEndOfCombatRoundTrigger(Model model, GameState state) {
-        super.conditionsEndOfCombatRoundTrigger(model, state);
-        if (getHP() < 3) {
-            state.printQuote(getName(), "I yield!");
-            ((CombatEvent)state).retreatEnemy(this);
+    private class YieldIfHealthLowerThanFleeBehavior extends FleeIfHealthLowerThanBehavior {
+        public YieldIfHealthLowerThanFleeBehavior(int thresh) {
+            super(thresh);
+        }
+
+        @Override
+        public boolean doesRetreatFromCombat(Model model, CombatEvent combatEvent, Enemy enemy) {
+            boolean toReturn = super.doesRetreatFromCombat(model, combatEvent, enemy);
+            if (toReturn) {
+                combatEvent.printQuote(getName(), "I yield!");
+            }
+            return toReturn;
         }
     }
 }
