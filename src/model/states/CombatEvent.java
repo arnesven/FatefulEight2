@@ -406,7 +406,10 @@ public class CombatEvent extends DailyEventState {
 
                 Enemy opportunist = opportunists.getFirst();
                 println( backMover.getFirstName() + "'s movement to the back provokes an opportunity attack from " + opportunist.getName() + ".");
+                currentCombatant = opportunist;
                 new OpportunityAttackBehavior().performAttack(model, opportunist, backMover, this);
+                model.getLog().waitForAnimationToFinish();
+                currentCombatant = null;
             }
         }
     }
