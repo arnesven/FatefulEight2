@@ -29,7 +29,7 @@ public class GetPaidForMonstersDailyAction extends GameState {
                 dt -> (MonsterHuntDestinationTask) dt);
 
         for (MonsterHuntDestinationTask dt : dts) {
-            leaderSay(iOrWe() + " are here to collect the reward for slaying the " + dt.getMonster().getName() + ".");
+            leaderSay(iOrWeCap() + " are here to collect the reward for slaying the " + dt.getMonster().getName() + ".");
             lordSay("Ah yes, I heard somebody had taken care of it. That was you?");
             leaderSay("Yes, it was " + meOrUs() + ". If you want proof " + iOrWe() + " have a bloody bag of...");
             lordSay("No! I believe you. Let me get my purse. What was the promised sum again?");

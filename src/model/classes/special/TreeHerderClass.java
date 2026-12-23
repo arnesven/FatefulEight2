@@ -29,7 +29,7 @@ public class TreeHerderClass extends SpecialCharacterClass {
 
     @Override
     public AvatarSprite getAvatar(Race race, CharacterAppearance appearance) {
-        return new LimitedAvatarSprite(race, 0x364, MyColors.GRAY_RED, MyColors.BROWN, MyColors.DARK_GREEN,
+        return new LimitedAvatarSprite(race, 0x365, MyColors.GRAY_RED, MyColors.BROWN, MyColors.DARK_GREEN,
                 appearance.getNormalHair());
     }
 

@@ -471,7 +471,7 @@ public class CombatEvent extends DailyEventState {
             if (!gc.isDead()) {
                 if (gc == killer) {
                     int xpGained = enemy.getExperience();
-                    if (autoCombat) {
+                    if (!autoCombat) {
                         println(killer.getName() + " killed " + enemy.getName() + ", receiving " + xpGained + " XP.");
                     }
                     model.getParty().giveXP(model, gc, xpGained);

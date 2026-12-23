@@ -25,7 +25,7 @@ public class FrogmanClass extends SpecialCharacterClass {
 
     @Override
     public AvatarSprite getAvatar(Race race, CharacterAppearance appearance) {
-        return new LimitedAvatarSprite(race, 0x374, MyColors.DARK_GREEN, MyColors.BROWN, MyColors.LIGHT_YELLOW, appearance.getNormalHair());
+        return new LimitedAvatarSprite(race, 0x375, MyColors.DARK_GREEN, MyColors.BROWN, MyColors.LIGHT_YELLOW, appearance.getNormalHair());
     }
 
     @Override
