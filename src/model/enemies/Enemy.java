@@ -155,6 +155,10 @@ public abstract class Enemy extends Combatant {
         return 5 + getMaxHP() + (damageMultiplier * getDamage()) + getSpeed() / 3 + totalDR * 3;
     }
 
+    public int getExperience() {
+        return 5 + 5 * (int)Math.ceil(getThreat() / 20.0);
+    }
+
     public abstract CombatLoot getLoot(Model model);
 
     public MyPair<Integer, Boolean> calculateBaseDamage(boolean isRanged) {

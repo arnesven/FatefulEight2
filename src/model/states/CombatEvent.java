@@ -457,13 +457,14 @@ public class CombatEvent extends DailyEventState {
         enemy.doUponDeath(model, this, killer);
         for (GameCharacter gc : participants) {
             if (!gc.isDead()) {
-                model.getParty().giveXP(model, gc, 5);
                 if (gc == killer) {
-                    int xpGained = combatStats.getKillsFor(killer)*5;
+                    int xpGained = enemy.getExperience();
                     if (autoCombat) {
                         println(killer.getName() + " killed " + enemy.getName() + ", receiving " + xpGained + " XP.");
                     }
                     model.getParty().giveXP(model, gc, xpGained);
+                } else {
+                    model.getParty().giveXP(model, gc, 5);
                 }
             }
         }
