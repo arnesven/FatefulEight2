@@ -73,7 +73,7 @@ public class WritOfExecution implements Serializable {
         this.appearance = PortraitSubView.makeRandomPortrait(charClass);
         this.firstName = GameState.randomFirstName(appearance.getGender());
         this.lastName = GameState.randomLastName();
-        this.destination = Destination.generateUrbanDestination(model);
+        this.destination = Destination.generateUrbanDestination(model, true);
     }
 
     public static int getDeadlineInDays() {

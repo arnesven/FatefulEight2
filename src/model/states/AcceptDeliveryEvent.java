@@ -47,6 +47,7 @@ public class AcceptDeliveryEvent extends GeneralInteractionEvent {
     private int promisedGold;
     private final String sender;
     private final boolean isTrueEvent;
+    private final boolean isRemoteDestination = MyRandom.flipCoin();
 
     public AcceptDeliveryEvent(Model model) {
         super(model, "Talk to", 5);
@@ -78,11 +79,22 @@ public class AcceptDeliveryEvent extends GeneralInteractionEvent {
 
     private void setUpDeliveryData(Model model) {
         this.parcel = Parcel.makeRandomParcel();
-        this.destination = Destination.generateDwellingDestination(model);
+        this.destination = generateDestination(model);
         model.getWorld().dijkstrasByLand(model.getParty().getPosition(), true);
         List<Point> pathToDestination = model.getWorld().shortestPathToPoint(destination.getPosition());
         this.promisedGold = (int)(pathToDestination.size() * parcel.getDeliveryGoldMultiplier());
         this.recipient = MyRandom.sample(recipiants);
+    }
+
+    private Destination generateDestination(Model model) {
+        if (isRemoteDestination) {
+            return Destination.generateDwellingDestination(model);
+        }
+        Destination urbanDest;
+        do {
+            urbanDest = Destination.generateUrbanDestination(model, false);
+        } while (urbanDest.getPosition().equals(model.getParty().getPosition()));
+        return urbanDest;
     }
 
     protected void senderSpeak(String text) {
@@ -106,9 +118,11 @@ public class AcceptDeliveryEvent extends GeneralInteractionEvent {
     }
 
     public boolean offerDeliveryTask(Model model) {
+        String reason = isRemoteDestination
+                ? "the destination is kind of remote, and I'm not sure I'm up for the trek into the wilds"
+                : "it's a bit of a journey, and I just don't have time for a trip at the moment";
         senderSpeak("Are you getting on the road soon? I have a " + parcel.getName().toLowerCase() + " I would like you " +
-                "to deliver. I would do it myself, but the destination is kind of remote, " +
-                "and I'm not sure I'm up for the trek into the wilds. You would be compensated of course. Are you interested?");
+                "to deliver. I would do it myself, but " + reason + ". You would be compensated of course. Are you interested?");
         model.getTutorial().deliveries(model);
         leaderSay("Where do you want it delivered?");
         senderSpeak("It's to my " + recipient.first + ". " + heOrSheCap(recipient.second) +

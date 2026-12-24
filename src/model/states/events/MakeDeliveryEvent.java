@@ -43,12 +43,12 @@ public class MakeDeliveryEvent extends GeneralInteractionEvent {
     protected boolean doMainEventAndShowDarkDeeds(Model model) {
         String parcelName = deliverTask.getParcel().getName().toLowerCase();
         if (model.getParty().getLeader().hasPersonality(PersonalityTrait.friendly)) {
-            println("I'm sorry to barge in on you like this, but I have something for you. It's a " +
+            leaderSay("I'm sorry to barge in on you like this, but I have something for you. It's a " +
                     parcelName + " from somebody you know.");
         } else if (model.getParty().getLeader().hasPersonality(PersonalityTrait.aggressive)) {
-            println("Here, a " + parcelName + " for you. Now pay up.");
+            leaderSay("Here, a " + parcelName + " for you. Now pay up.");
         } else {
-            println("I have a delivery for you, a " + parcelName + ".");
+            leaderSay("I have a delivery for you, a " + parcelName + ".");
         }
         portraitSay("Oh, yes, I've been expecting this! Thank you.");
         portraitSay("Let me find my purse so I can pay you.");

@@ -56,8 +56,11 @@ public class Destination implements Serializable {
         return makeDwellingDestinationAtPosition(model, position);
     }
 
-    public static Destination generateUrbanDestination(Model model) {
-        CastleLocation currentKingdom = model.getWorld().getKingdomForPosition(model.getParty().getPosition());
+    public static Destination generateUrbanDestination(Model model, boolean onlyInSameKingdom) {
+        CastleLocation currentKingdom = null;
+        if (onlyInSameKingdom) {
+            currentKingdom = model.getWorld().getKingdomForPosition(model.getParty().getPosition());
+        }
         UrbanLocation urb;
         Point position;
         // Only destinations in same kingdom, or any kingdom if we are currently
