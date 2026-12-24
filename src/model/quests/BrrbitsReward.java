@@ -98,7 +98,7 @@ public class BrrbitsReward extends Quest {
         QuestStartPointWithoutDecision start = new QuestStartPointWithoutDecision(new QuestEdge(scenes.get(0).get(0)),
                 "Let's help the poor bugger. Who knows, maybe the frogman will reward us for helping him?");
 
-        StoryJunction lootCaravan = new StoryJunction(3, 1, new QuestEdge(getFailEndingNode())) {
+        StoryJunction lootCaravan = new StoryJunction(3, 1, new QuestEdge(getSuccessEndingNode(), QuestEdge.VERTICAL)) {
 
             @Override
             public String getDescription(Model model) {
@@ -155,7 +155,7 @@ public class BrrbitsReward extends Quest {
             }
         };
 
-        StoryJunction tameHorses = new StoryJunction(3, 2, new QuestEdge(getFailEndingNode())) {
+        StoryJunction tameHorses = new StoryJunction(3, 2, new QuestEdge(getSuccessEndingNode(), QuestEdge.VERTICAL)) {
 
             @Override
             public String getDescription(Model model) {
@@ -200,7 +200,7 @@ public class BrrbitsReward extends Quest {
             }
         };
 
-        StoryJunction mineSilver = new StoryJunction(3, 4, new QuestEdge(getFailEndingNode())) {
+        StoryJunction mineSilver = new StoryJunction(3, 4, new QuestEdge(getSuccessEndingNode(), QuestEdge.VERTICAL)) {
             @Override
             public String getDescription(Model model) {
                 if (foundOreVein) {
@@ -254,10 +254,12 @@ public class BrrbitsReward extends Quest {
             }
         };
 
+        SimpleJunction extraFail = new SimpleJunction(5, 6, new QuestEdge(getFailEndingNode()));
         return List.of(start, sj1,
                 dj1, lootCaravan, followFrogman1,
                 dj2, tameHorses, followFrogman2,
-                dj3, mineSilver, followFrogman3);
+                dj3, mineSilver, followFrogman3,
+                extraFail);
     }
 
     @Override
@@ -265,10 +267,10 @@ public class BrrbitsReward extends Quest {
         scenes.get(0).get(0).connectFail(getFailEndingNode(), QuestEdge.VERTICAL);
         scenes.get(0).get(0).connectSuccess(junctions.get(1));
 
-        scenes.get(1).get(0).connectFail(getFailEndingNode(), QuestEdge.VERTICAL);
+        scenes.get(1).get(0).connectFail(junctions.get(11), QuestEdge.VERTICAL);
         scenes.get(1).get(0).connectSuccess(junctions.get(5));
 
-        scenes.get(2).get(0).connectFail(getFailEndingNode(), QuestEdge.VERTICAL);
+        scenes.get(2).get(0).connectFail(junctions.get(11), QuestEdge.VERTICAL);
         scenes.get(2).get(0).connectSuccess(junctions.get(8));
 
         scenes.get(3).get(0).connectFail(getFailEndingNode());
@@ -404,7 +406,7 @@ public class BrrbitsReward extends Quest {
                     "He gently pulls at your sleeve as if he wants you to keep following him.");
             leaderSay("Wait, this isn't the reward you had in mind for us?");
             println("You could stay here and loot the abandoned caravan, but " + FROGMAN_NAME +
-                    " will probably leave you (quest will be failed). Or you can follow " + FROGMAN_NAME +
+                    " will probably leave you. Or you can follow " + FROGMAN_NAME +
                     " to find out what he wants to share with you.");
             model.getLog().waitForAnimationToFinish();
             removePortraitSubView(model);
@@ -467,7 +469,7 @@ public class BrrbitsReward extends Quest {
             leaderSay("I don't understand. You want us to keep following you? I thought you wanted us to see these horses.");
             portraitSay(FrogmanRace.makeFrogmanMumboJumbo(3) + "!");
             println("You could stay here and attempt to tame the wild horses, but " + FROGMAN_NAME +
-                    " will probably leave you (quest will be failed). Or you can keep following " + FROGMAN_NAME + ".");
+                    " will probably leave you. Or you can keep following " + FROGMAN_NAME + ".");
             model.getLog().waitForAnimationToFinish();
             hasSeenHorses = true;
             removePortraitSubView(model);
@@ -524,7 +526,7 @@ public class BrrbitsReward extends Quest {
             leaderSay("This is unbelievable.");
             println("You could stay here and mine the silver ore vein, but " + FROGMAN_NAME +
                     " will not wait for you and is anxiously wanting for you to come with him. " +
-                    "Do you stay (quest will be failed). Or you can keep following " + FROGMAN_NAME + ".");
+                    "Do you stay. Or you can keep following " + FROGMAN_NAME + ".");
             model.getLog().waitForAnimationToFinish();
             foundOreVein = true;
             removePortraitSubView(model);

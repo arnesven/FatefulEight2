@@ -49,6 +49,13 @@ public class WerewolfQuest extends Quest {
                 new Reward(80), 1, INTRO, ENDING);
     }
 
+    // FEATURE: Follow-up Task/Quest idea:
+    // Benny and Sandy have been trying to make their relationship work, despite Sandy's "condition".
+    // However, Sandy is convinced Benny is about to give up on her and contracts the party to
+    // help her. She wants the party to help her track down the druid Ishkatar,
+    // who knows how to cure Lycantropy. Once Ishkatar has been found, the party must participate in a Green
+    // ritual to cure Sandy.
+
     @Override
     protected void resetQuest() {
         super.resetQuest();
