@@ -404,7 +404,7 @@ public class FullPartySelectView extends SelectableListMenu {
                 return !otherItems.isEmpty();
             }
         });
-        content.add(new SelectableListContent(xStart + COLUMN_SKIP + 10 - 2, yStart+DrawingArea.WINDOW_ROWS-3, "OK") {
+        content.add(new SelectableListContent(xStart + COLUMN_SKIP + 10 - 2, yStart+DrawingArea.WINDOW_ROWS-5, "OK") {
             @Override
             public void performAction(Model model, int x, int y) {
                 setTimeToTransition(true);
@@ -415,7 +415,7 @@ public class FullPartySelectView extends SelectableListMenu {
                 return characterSelectionOk();
             }
         });
-        content.add(new SelectableListContent(xStart + COLUMN_SKIP + 10 - 4, yStart+DrawingArea.WINDOW_ROWS-2, "CANCEL") {
+        content.add(new SelectableListContent(xStart + COLUMN_SKIP + 10 - 4, yStart+DrawingArea.WINDOW_ROWS-4, "CANCEL") {
             @Override
             public void performAction(Model model, int x, int y) {
                 FullPartySelectView.this.canceled = true;
@@ -481,13 +481,13 @@ public class FullPartySelectView extends SelectableListMenu {
 
     private void drawChecksNotOk(Model model, int x) {
         if (isVacant(1)) {
-            model.getScreenHandler().put(x + 13, 2, NOT_OK_SPRITE);
+            model.getScreenHandler().put(x + 13, 3, NOT_OK_SPRITE);
         }
         for (int i = 1; i < 8; ++i) {
             if (!isVacant(i+1)) {
                 for (int j = i-1; j >= 0; --j) {
                     if (selectedCharacters[i] == selectedCharacters[j]) {
-                        model.getScreenHandler().put(x + 13, i*ROWS_PER_CHAR+2, NOT_OK_SPRITE);
+                        model.getScreenHandler().put(x + 13, i*ROWS_PER_CHAR+2+1, NOT_OK_SPRITE);
                         break;
                     }
                 }
