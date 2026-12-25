@@ -5,6 +5,6 @@ import view.combat.MountainCombatTheme;
 
 public class WastelandCombatTheme extends MountainCombatTheme {
     public WastelandCombatTheme() {
-        super(MyColors.TAN, MyColors.CYAN, MyColors.CYAN);
+        super(MyColors.TAN, MyColors.CYAN, MyColors.CYAN, MyColors.CYAN, MyColors.GRAY);
     }
 }

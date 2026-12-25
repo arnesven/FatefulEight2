@@ -71,7 +71,7 @@ public class ChestEvent extends DailyEventState {
                     println(chosen.getName() + " does not have a suitable weapon.");
                 } else {
                     model.setMenuLock(true);
-                    println("Are you sure you want " + chosen.getName() + " to use " + hisOrHer(chosen.getGender()) + " " +
+                    print("Are you sure you want " + chosen.getName() + " to use " + hisOrHer(chosen.getGender()) + " " +
                             chosen.getEquipment().getWeapon().getName() + " to break open the chest (this may damage the weapon) (Y/N)? ");
                     if (yesNoInput()) {
                         SkillCheckResult result = chosen.testSkill(model, Skill.Labor, 8);

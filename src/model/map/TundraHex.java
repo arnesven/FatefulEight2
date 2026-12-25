@@ -5,6 +5,7 @@ import model.states.DailyEventState;
 import model.states.events.*;
 import util.MyRandom;
 import view.combat.CombatTheme;
+import view.combat.TundraNightCombatTheme;
 import view.subviews.SubView;
 import view.subviews.ImageSubView;
 import view.MyColors;
@@ -23,7 +24,7 @@ public class TundraHex extends WorldHex {
 
     @Override
     public CombatTheme getNightTimeCombatTheme() {
-        return new TundraCombatTheme();
+        return new TundraNightCombatTheme();
     }
 
     @Override
