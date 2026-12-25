@@ -133,7 +133,7 @@ public class TravelBySeaState extends GameState {
         if (voyageTakesTwoDays) {
             state.println("The party spends the day on the ship traveling to " + destinationName + ".");
             new EveningDuringLineTravelState(model).noLodging(model);
-            state.stepToNextDay(model);
+            state.stepToNextDay(model); // TODO: A two day voyage still only takes one day...
         }
         System.out.println("TravelBySeaState: after step to next day.");
         model.getParty().setPosition(newPosition);

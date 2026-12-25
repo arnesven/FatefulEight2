@@ -53,7 +53,7 @@ public class TavernNode extends DailyActionNode {
         model.getScreenHandler().register(getBackgroundSprite().getName(), new Point(p), getBackgroundSprite());
         Point p2 = new Point(p);
         p2.y -= 4;
-        model.getScreenHandler().register(getBackgroundSpriteTop().getName(), p2, getBackgroundSpriteTop());
+        model.getScreenHandler().register(getBackgroundSpriteTop().getName(), p2, getBackgroundSpriteTop(), 3);
         Sprite fg = getForegroundSprite();
         if (fg != null) {
             p.x += 2;
