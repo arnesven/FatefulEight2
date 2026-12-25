@@ -8,6 +8,7 @@ import model.combat.conditions.Condition;
 import model.items.BlockingItem;
 import model.items.Item;
 import model.items.Prevalence;
+import model.items.imbuements.WeaponImbuement;
 import model.races.Race;
 import model.states.CombatEvent;
 import util.MyPair;
@@ -293,6 +294,17 @@ public class WeaponPair extends Weapon implements BlockingItem {
             return mainHand.getAttackBonusForRace();
         }
         return null;
+    }
+
+    @Override
+    protected WeaponImbuement getImbuement() {
+        if (mainHand.isImbued()) {
+            return mainHand.getImbuement();
+        }
+        if (offHand.isImbued()) {
+            return offHand.getImbuement();
+        }
+        return super.getImbuement();
     }
 
     @Override

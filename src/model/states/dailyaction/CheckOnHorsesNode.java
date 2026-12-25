@@ -59,6 +59,9 @@ public class CheckOnHorsesNode extends DailyActionNode {
 
         @Override
         public GameState run(Model model) {
+            // FEATURE (save breaking):
+            // Think about lost horses... => they are still horses which may come back.
+
             boolean moreThanOneHorse = model.getParty().getHorseHandler().size() > 1;
             String itOrThem = moreThanOneHorse ? "them":"it";
             String itIsOrTheyAre = moreThanOneHorse ? "they are":"it is";

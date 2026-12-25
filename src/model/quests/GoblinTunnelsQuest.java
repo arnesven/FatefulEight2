@@ -471,7 +471,7 @@ public class GoblinTunnelsQuest extends Quest {
             portraitSay("Some trouble with goblins if I recall correctly. Does that trouble you?");
             leaderSay("Not really. " + imOrWereCap() + " can handle a few goblins.");
             portraitSay("Great. I look forward to seeing your notes upon your return.");
-            leaderSay(iOrWe() + "'ll check it out.");
+            leaderSay(iOrWeCap() + "'ll check it out.");
         }
     }
 }
