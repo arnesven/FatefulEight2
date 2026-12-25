@@ -33,7 +33,7 @@ public class HalflingEvent extends DailyEventState {
             new SimpleGeneralInteractionEvent(model, Classes.FARMER, Race.HALFLING, "Farmer", " farmer.") {
                 @Override
                 protected boolean doMainEventAndShowDarkDeeds(Model model) {
-                    println("The half-ling completely ignores the party.");
+                    println("The halfling completely ignores the party.");
                     return true;
                 }
 

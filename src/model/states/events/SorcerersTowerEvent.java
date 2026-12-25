@@ -54,7 +54,8 @@ public class SorcerersTowerEvent extends MagicExpertGeneralInteractionEvent {
             print("The sorcerer admits you into the tower.");
             return true;
         }
-        println("The sorcerer sneers at your feeble attempts to impress him. The door to his tower remains firmly shut.");
+        println("The sorcerer sneers at your feeble attempts to impress " + himOrHer(getPortraitGender()) +
+                ". The door to " + hisOrHer(getPortraitGender()) + " tower remains firmly shut.");
         randomSayIfPersonality(PersonalityTrait.irritable, new ArrayList<>(),
                 "That really sets my teeth on edge. Grrr...");
         return false;
@@ -62,7 +63,8 @@ public class SorcerersTowerEvent extends MagicExpertGeneralInteractionEvent {
 
     @Override
     protected boolean doMainEventAndShowDarkDeeds(Model model) {
-        print("The sorcerer admits you into the tower. He offers to train you further in the ways of sorcery, ");
+        print("The sorcerer admits you into the tower. " + heOrSheCap(getPortraitGender()) +
+                " offers to train you further in the ways of sorcery, ");
         ChangeClassEvent changeClassEvent = new ChangeClassEvent(model, Classes.SOR);
         changeClassEvent.areYouInterested(model);
         println("The sorcerer also offers to sell you a spell at a discount of 5 gold.");

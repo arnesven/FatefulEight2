@@ -31,8 +31,8 @@ public class MagicianEvent extends MagicExpertGeneralInteractionEvent {
     @Override
     protected boolean doIntroAndContinueWithEvent(Model model) {
         this.portrait = PortraitSubView.makeRandomPortrait(Classes.MAG);
-        println("A traveling magician has set up his stage next to the road " +
-                "and you can hear him calling to the small crowd that has gathered here.");
+        println("A traveling magician has set up " + hisOrHer(portrait.getGender())+ " stage next to the road " +
+                "and you can hear " + himOrHer(portrait.getGender())+ " calling to the small crowd that has gathered here.");
         showExplicitPortrait(model, portrait, "Magician");
         return true;
     }
@@ -59,7 +59,7 @@ public class MagicianEvent extends MagicExpertGeneralInteractionEvent {
             if (yesNoInput()) {
                 model.getParty().spendGold(cost);
                 print("The show is truly very good and you stay a while after it has concluded to complement " +
-                        "the magician. He thanks you and offers to give you some pointers in the field of " +
+                        "the magician. " + heOrSheCap(getPortraitGender()) + " thanks you and offers to give you some pointers in the field of " +
                         "magical showmanship, ");
                 ChangeClassEvent changeEvents = new ChangeClassEvent(model, Classes.MAG);
                 changeEvents.areYouInterested(model);

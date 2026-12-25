@@ -51,6 +51,8 @@ public class HomeTownEvent extends DailyEventState {
                           model.getParty().getLeader() != gc &&
                             MyRandom.rollD6() >= getDoneCounter(model, gc));
             if (!homeTownGuys.isEmpty()) {
+                GameCharacter homeTownGuy = MyRandom.sample(homeTownGuys);
+                System.out.println("done counter for " + getDoneCounter(model, homeTownGuy));
                 return new HomeTownEvent(model, MyRandom.sample(homeTownGuys));
             }
         }
