@@ -411,6 +411,7 @@ public class EveningState extends GameState {
             starveAndKill(model, remaining);
         }
     }
+
     private void randomComment(Model model) {
         GameCharacter speaker = model.getParty().getRandomPartyMember();
         String everybody = "everybody";

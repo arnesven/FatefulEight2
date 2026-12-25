@@ -51,11 +51,11 @@ public class EastDurhamTown extends TownLocation {
     @Override
     public List<Point> getDecorativeHousePositions() {
         return TownLocation.convertToPositions("XX.XX.X." +
-                "..XXX..." +
+                "...XX..." +
                 "X.....XX" +
                 ".X......" +
                 "........" +
-                "........" +
+                "..X....." +
                 "...X.XX.");
     }
 

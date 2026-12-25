@@ -34,9 +34,14 @@ public class EveningAtSeaState extends EveningState {
         model.getParty().partyMemberSay(model, model.getParty().getRandomPartyMember(),
                 List.of("This sea air is good for my lungs.", "What a lovely voyage",
                         "The waves will lull me to sleep tonight.", "I hear seagulls...",
-                        "I love the ocean.<3", "It'll be good when we get back on dry land again.",
+                        "I love the ocean.", "It'll be good when we get back on dry land again.",
                         "I feel seasick...#", "Salty and cold..."));
         model.getLog().waitForAnimationToFinish();
         super.locationSpecificEvening(model);
+    }
+
+    public void doEveningDuringLineTravel(Model model) {
+        setSubView(model);
+        locationSpecificEvening(model);
     }
 }

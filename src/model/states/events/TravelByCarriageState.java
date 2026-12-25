@@ -12,6 +12,7 @@ import model.states.TravelTable;
 import util.MyLists;
 import util.MyPair;
 import util.MyRandom;
+import util.MyStrings;
 import view.MyColors;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
@@ -47,7 +48,7 @@ public class TravelByCarriageState extends GameState {
             } else {
                 int cost = Math.max(1, carriage.second * model.getParty().size() / 2);
                 println("This carriage is departing for the " + carriage.first.getName() + " soon." +
-                        " The driver will take your party for " + cost + " gold. The trip takes " + TRIP_TIME_DAYS + " days.");
+                        " The driver will take your party for " + cost + " gold. The trip takes " + MyStrings.numberWord(TRIP_TIME_DAYS) + " days.");
                 if (finalCheck(model, cost)) {
                     model.getParty().spendGold(cost);
                     GameStatistics.incrementCarriageTrips();

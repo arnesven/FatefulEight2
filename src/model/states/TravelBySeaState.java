@@ -2,18 +2,24 @@ package model.states;
 
 import model.GameStatistics;
 import model.Model;
+import model.TimeOfDay;
 import model.combat.conditions.PoisonCondition;
 import model.map.*;
+import model.states.events.EveningAtSeaState;
 import util.MyLists;
 import util.MyPair;
 import util.MyRandom;
+import util.MyStrings;
 import view.MyColors;
 import view.sprites.Sprite;
 import view.sprites.Sprite32x32;
 import view.subviews.CollapsingTransition;
 import view.subviews.MapSubView;
+import view.subviews.SubView;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TravelBySeaState extends GameState {
     private static final int TRIP_TIME_DAYS = 2;
@@ -39,7 +45,7 @@ public class TravelBySeaState extends GameState {
         } else {
             int cost = ship.second * model.getParty().size();
             println("This ship is departing for the " + ship.first.getName() + " soon." +
-                    " The captain will take your party for " + cost + " gold. The voyage takes " + TRIP_TIME_DAYS + " days.");
+                    " The captain will take your party for " + cost + " gold. The voyage takes " + MyStrings.numberWord(TRIP_TIME_DAYS) + " days.");
             if (finalCheck(model, cost)) {
                 model.getParty().spendGold(cost);
                 GameStatistics.incrementBoatVoyages();
@@ -47,6 +53,10 @@ public class TravelBySeaState extends GameState {
             } else {
                 println("Ok. But come back soon if you change your mind. The ship will not wait for you.");
             }
+        }
+        if (didTravel) {
+            model.setTimeOfDay(TimeOfDay.EVENING);
+            return model.getCurrentHex().getEveningState(model, false, false);
         }
         return model.getCurrentHex().getDailyActionState(model);
     }
@@ -102,10 +112,10 @@ public class TravelBySeaState extends GameState {
         Point newPosition = model.getWorld().getPositionForHex(hex);
 
         model.getWorld().dijkstrasBySea(hex);
-
         Point currentPos = model.getParty().getPosition();
         try {
             int innerPos = WaterTravelAnimations.findWaterDirection(model, currentPos);
+            int step = 0;
             do {
                 Point closest = model.getWorld().findClosestWaterPath(currentPos);
                 if (closest.equals(currentPos)) {
@@ -117,6 +127,14 @@ public class TravelBySeaState extends GameState {
                 if (viewPoint.distance(currentPos) > 3) {
                     viewPoint.x = currentPos.x;
                     viewPoint.y = currentPos.y;
+                }
+                step++;
+                if (step == 3 && voyageTakesTwoDays) {
+                    SubView prev = model.getSubView();
+                    new EveningAtSeaState(model).doEveningDuringLineTravel(model);
+                    state.stepToNextDay(model);
+                    model.getLog().waitForAnimationToFinish();
+                    CollapsingTransition.transition(model, prev);
                 }
             } while (!(currentPos.x == newPosition.x && currentPos.y == newPosition.y));
             if (!currentPos.equals(newPosition)) {
@@ -130,16 +148,12 @@ public class TravelBySeaState extends GameState {
         }
 
         model.getCurrentHex().travelFrom(model);
-        if (voyageTakesTwoDays) {
-            state.println("The party spends the day on the ship traveling to " + destinationName + ".");
-            new EveningDuringLineTravelState(model).noLodging(model);
-            state.stepToNextDay(model); // TODO: A two day voyage still only takes one day...
-        }
         System.out.println("TravelBySeaState: after step to next day.");
         model.getParty().setPosition(newPosition);
         System.out.println("TravelBySeaState: after set Position.");
         model.getCurrentHex().travelTo(model);
         System.out.println("TravelBySeaState: Done with travelTo");
+        state.println("The party spends the day on the ship traveling to " + destinationName + ".");
     }
 
     private static int addAnimation(Model model, MapSubView mapSubView, Point currentPos,
