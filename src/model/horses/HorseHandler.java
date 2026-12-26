@@ -114,8 +114,10 @@ public class HorseHandler extends ArrayList<Horse> {
     public void someHorsesRunAway(Model model) {
         if (size() > 0) {
             int times = size();
+            boolean someLost = false;
             for (int i = 0; i < times; ++i) {
                 if (MyRandom.flipCoin()) {
+                    someLost = true;
                     Horse horse = get(MyRandom.randInt(size()));
                     lostHorses.add(horse);
                     removeHorse(horse);
@@ -123,7 +125,7 @@ public class HorseHandler extends ArrayList<Horse> {
             }
             if (isEmpty()) {
                 model.getLog().addAnimated(LogView.RED_COLOR + "You have lost your horses!\n" + LogView.DEFAULT_COLOR);
-            } else {
+            } else if (someLost) {
                 model.getLog().addAnimated(LogView.RED_COLOR + "Some of your horses have run away!\n" + LogView.DEFAULT_COLOR);
             }
         }

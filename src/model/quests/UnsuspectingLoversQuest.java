@@ -240,7 +240,7 @@ public class UnsuspectingLoversQuest extends Quest {
                     "but they just don't seem to be brave enough to take that next step.");
             randomPersonalityNonLeaderComment(List.of(
                     new MyTriplet<>(PersonalityTrait.romantic, "That's so sweet. Of course we'll help", FacialExpression.relief),
-                    new MyTriplet<>(PersonalityTrait.cold, "This is not our job. To little skull bashing.", FacialExpression.disappointed),
+                    new MyTriplet<>(PersonalityTrait.cold, "This is not our job. Too little skull bashing.", FacialExpression.disappointed),
                     new MyTriplet<>(PersonalityTrait.benevolent, "This could be a gould change of scene for us. An opportunity to do some good.", FacialExpression.relief),
                     new MyTriplet<>(PersonalityTrait.jovial, "Just toss them in a hot spring together. That should get things cooking!", FacialExpression.relief)));
             leaderSay("Why don't you do it yourselves?", FacialExpression.questioning);
@@ -248,6 +248,11 @@ public class UnsuspectingLoversQuest extends Quest {
             portraitSay("We've tried! Subtly at first, but they were impervious to our guidance.", FacialExpression.sad);
             showFather();
             portraitSay("When we tried more direct interference... Well, it hasn't been appreciated.", FacialExpression.sad);
+            showMother();
+            portraitSay("Friends have tried as well, but in a small town like this...");
+            showFather();
+            portraitSay("Where everybody knows everybody, and is always nosing around everyone else's business. Well, " +
+                    "perhaps it's time for an outsider to give it a shot.");
             leaderSay("I see the dilemma. What are their names?", FacialExpression.questioning);
             showMother();
             portraitSay("Tamara and Jason. They live here in town. Will you try to fix them up? They're already good friends, " +
@@ -275,7 +280,7 @@ public class UnsuspectingLoversQuest extends Quest {
 
         private void showMother() {
             getModel().getLog().waitForAnimationToFinish();
-            showExplicitPortrait(getModel(), tamarasMother, "Tamara's Father");
+            showExplicitPortrait(getModel(), tamarasMother, "Tamara's Mother");
         }
 
         private void showFather() {
