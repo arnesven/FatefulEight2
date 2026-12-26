@@ -1,11 +1,13 @@
 package model.journal;
 
 import model.Model;
+import model.characters.GameCharacter;
 import model.characters.PersonalityTrait;
 import model.characters.appearance.CharacterAppearance;
-import model.characters.appearance.SilhouetteAppearance;
+import model.characters.appearance.FacialExpression;
 import model.mainstory.thepast.*;
 import model.map.Direction;
+import model.map.HexLocation;
 import model.map.locations.AncientCityLocation;
 import model.quests.MainQuest;
 import model.quests.MindMachineQuest;
@@ -70,39 +72,45 @@ public class PartSevenStoryPart extends StoryPart {
     public void askAboutRegion(Model model, GameState state, PortraitSubView port) {
         port.portraitSay(model, state, "This is the kingdom of Recca.");
         if (step == TRAVELED_TO_THE_PAST) {
-            state.leaderSay("'Recca', that sounds familiar... Wait a minute. What year is it?");
+            state.leaderSay("'Recca', that sounds familiar... Wait a minute. What year is it?", FacialExpression.questioning);
             port.portraitSay(model, state, "Year? Uhm, I think it's 2425, or is it 26 now?");
-            model.getParty().randomPartyMemberSay(model, List.of("Good golly. We've been transported back in time!"));
+            GameCharacter rando = model.getParty().getRandomPartyMember();
+            state.partyMemberSay(rando, "Good golly. We've been transported back in time!", FacialExpression.surprised);
             state.randomSayIfPersonality(PersonalityTrait.irritable, List.of(), "Grrr, and I was just getting used to the present!");
             state.randomSayIfPersonality(PersonalityTrait.calm, List.of(), "Let's not freak out about this.");
             state.randomSayIfPersonality(PersonalityTrait.intellectual, List.of(), "But it's fascinating! We are now time-travelling adventurers.");
-            port.portraitSay(model, state, "Back in time? Whatever do you mean?");
-            state.leaderSay("Never mind that. This is the kingdom of Recca? Which is ruled by an evil king?");
+            port.portraitSay(model, state, "Back in time? Whatever do you mean?", FacialExpression.questioning);
+            state.leaderSay("Never mind that. This is the kingdom of Recca? Which is ruled by an evil king?", FacialExpression.questioning);
             port.portraitSay(model, state, "King Maximus, yes, or it was. Until the Quadrificus took over. " +
-                    "People thought things would get better now... If only we had known.");
-            state.leaderSay("The Quadrificus? Must be the Quad. Incredible... What do you know about the Quadrificus?");
+                    "People thought things would get better now... If only we had known.", FacialExpression.sad);
+            state.leaderSay("The Quadrificus? Must be the Quad. Incredible... What do you know about the Quadrificus?", FacialExpression.questioning);
             port.portraitSay(model, state, "They appeared in this kingdom a few years ago. Powerful mages it is said that they are. And they must be, " +
                     "King Maximus ruled Recca with an iron fist, but somehow they overthrew him.");
             state.leaderSay("Where are they?");
             port.portraitSay(model, state, "They're holed up in the capital city and nobody can get close to them. " +
-                    "They're hated by everybody, except for their goons, which they send all over the kingdom to collect taxes and harass people.");
+                    "They're hated by everybody, except for their goons, which they send all over the kingdom to collect taxes and harass people.", FacialExpression.disappointed);
             port.portraitSay(model, state, "And they enforce the Quad's stringent laws. Anybody who commits the smallest transgression is " +
-                    "arrested and taken to work in their mines.");
-            state.leaderSay("They're in the capital? And where's that?");
+                    "arrested and taken to work in their mines.", FacialExpression.angry);
+            state.leaderSay("They're in the capital? And where's that?", FacialExpression.questioning);
+            HexLocation currentLoc = model.getCurrentHex().getLocation();
             AncientCityLocation capital = getCapitalCity(model);
-            model.getWorld().dijkstrasByLand(model.getParty().getPosition());
-            List<Point> path = model.getWorld().generalShortestPath(0, worldHex -> worldHex.getLocation() == capital);
-            port.portraitSay(model, state, "The " + capital.getName() + ", it's " +
-                    Direction.getLongNameForPath(model.getParty().getPosition(), path) + " of here. " +
-                    "But it's quite the journey from here.");
+            if (currentLoc == capital) {
+                port.portraitSay(model, state, "This is the capital of Recca.");
+            } else {
+                model.getWorld().dijkstrasByLand(model.getParty().getPosition());
+                List<Point> path = model.getWorld().generalShortestPath(0, worldHex -> worldHex.getLocation() == capital);
+                port.portraitSay(model, state, "The " + capital.getName() + ", it's " +
+                        Direction.getLongNameForPath(model.getParty().getPosition(), path) + " of here. " +
+                        "But it's quite the journey from here.");
+            }
             state.leaderSay("Thank you. We'll be on our way.");
-            port.portraitSay(model, state, "Just a minute. The thing you were saying before, about going back in time.");
-            state.leaderSay("Ahh... well.. don't worry about that.");
+            port.portraitSay(model, state, "Just a minute. The thing you were saying before, about going back in time.", FacialExpression.questioning);
+            state.leaderSay("Ahh... well.. don't worry about that.", FacialExpression.relief);
             port.portraitSay(model, state, "Well, the thing is. Just a few hours ago, a woman came by and asked the same types of questions. " +
-                    "I'm positive she also said something about 'time'. Quite the coincidence, don't you think?");
+                    "I'm positive she also said something about 'time'. Quite the coincidence, don't you think?", FacialExpression.questioning);
             state.leaderSay("A woman? Was it a " + model.getMainStory().getArabellaAppearance().getRace().getName().toLowerCase() + "? Tall, and fair?");
             port.portraitSay(model, state, "You know her?");
-            state.leaderSay("Arabella! So she must be here too...");
+            state.leaderSay("Arabella! So she must be here too...", FacialExpression.surprised);
             state.println(model.getParty().getLeader().getFirstName() + " smacks " + GameState.hisOrHer(model.getParty().getLeader().getGender()) +
                     " fist into " + GameState.hisOrHer(model.getParty().getLeader().getGender()) + " palm.");
             port.portraitSay(model, state, "You know, if you want to go to a city, I would not recommend the capital. " +
@@ -110,12 +118,22 @@ public class PartSevenStoryPart extends StoryPart {
             state.leaderSay("That does sound bad...");
             AncientCityLocation cityA = getCityA(model);
             AncientCityLocation cityB = getCityB(model);
-            port.portraitSay(model, state, "You should visit the " + cityA.getName() + " or the " + cityB.getName() + ". Those places are much safer. The " +
-                    "Quadrificus doesn't have the same hold there, and I've heard there's something of a resistance movement too.");
-            state.leaderSay("People are resisting the Quadrificus?");
-            path = model.getWorld().generalShortestPath(0, worldHex -> worldHex.getLocation() == cityA);
-            port.portraitSay(model, state, "That's what I've heard. Head to the " + cityA.getName() + ", it's the closest. It is " +
-                    Direction.getLongNameForPath(model.getParty().getPosition(), path) + " of here.");
+            List<Point> path = model.getWorld().generalShortestPath(0, worldHex -> worldHex.getLocation() == cityA);
+            if (currentLoc == cityA) {
+                port.portraitSay(model, state, "You should stay here or visit the " + cityB.getName() + ". That city and this one is much safer. The " +
+                        "Quadrificus doesn't have the same hold there, and I've heard there's something of a resistance movement too.");
+                state.leaderSay("People are resisting the Quadrificus?");
+            } else if (currentLoc == cityB) {
+                port.portraitSay(model, state, "You should stay here or     visit the " + cityA.getName() + ". That city and this one is much safer. The " +
+                        "Quadrificus doesn't have the same hold here, and I've heard there's something of a resistance movement too.");
+                state.leaderSay("People are resisting the Quadrificus?");
+            } else {
+                port.portraitSay(model, state, "You should visit the " + cityA.getName() + " or the " + cityB.getName() + ". Those places are much safer. The " +
+                        "Quadrificus doesn't have the same hold there, and I've heard there's something of a resistance movement too.");
+                state.leaderSay("People are resisting the Quadrificus?");
+                port.portraitSay(model, state, "That's what I've heard. Head to the " + cityA.getName() + ", it's the closest. It is " +
+                        Direction.getLongNameForPath(model.getParty().getPosition(), path) + " of here.");
+            }
             state.leaderSay("This information has been very valuable. Thank you very much.");
             port.portraitSay(model, state, "Safe travels friend.");
             progress();
@@ -151,6 +169,9 @@ public class PartSevenStoryPart extends StoryPart {
     }
 
     public DailyEventState getAncientCityEvent(Model model) {
+        if (step == TRAVELED_TO_THE_PAST) {
+            return new AskCommonerAboutRegionEvent(model, this);
+        }
         if (step == COME_UP_WITH_PLAN) {
             if (model.getCurrentHex().getLocation() == getCityB(model)) {
                 return new MeetWithResistanceLeaderInCityBEvent(model);
