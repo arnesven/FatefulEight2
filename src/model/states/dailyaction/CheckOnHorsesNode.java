@@ -61,6 +61,11 @@ public class CheckOnHorsesNode extends DailyActionNode {
         public GameState run(Model model) {
             // FEATURE (save breaking):
             // Think about lost horses... => they are still horses which may come back.
+            if (model.getParty().getHorseHandler().noOfLostHorses() > 0) {
+                println("You think about the horses you've lost.");
+                leaderSay("Perhaps they're still out there somewhere...");
+                return null;
+            }
 
             boolean moreThanOneHorse = model.getParty().getHorseHandler().size() > 1;
             String itOrThem = moreThanOneHorse ? "them":"it";

@@ -216,4 +216,8 @@ public class HorseHandler extends ArrayList<Horse> {
     public void clearLostHorses(Model model) {
         lostHorses.clear();
     }
+
+    public int noOfLostHorses() {
+        return lostHorses.size();
+    }
 }
