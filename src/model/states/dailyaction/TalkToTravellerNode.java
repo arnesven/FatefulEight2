@@ -67,7 +67,7 @@ public class TalkToTravellerNode extends DailyActionNode {
         public GameState run(Model model) {
             SubView subView = model.getSubView();
             if (subView instanceof PartyManagementEveningSubView) {
-                ((PartyManagementEveningSubView)subView).addCalloutAtNode(node, 60);
+                ((PartyManagementEveningSubView)subView).addCalloutAtNode(node, new Point(1, 0), 60);
             }
             int days = traveller.getRemainingDays(model);
             if (days < 0) {

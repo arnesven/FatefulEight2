@@ -134,9 +134,9 @@ public class PartyManagementEveningSubView extends DailyActionSubView {
         }
     }
 
-    public synchronized void addCalloutAtNode(TalkToTravellerNode node, int length) {
+    public synchronized void addCalloutAtNode(DailyActionNode node, Point offSet, int length) {
         Point p = getMatrix().getPositionFor(node);
-        Point p2 = new Point(p.x+1, p.y);
+        Point p2 = new Point(p.x + offSet.x, p.y + offSet.y);
         callouts.add(new MyPair<>(new NonCombatSpeechBubble(length), convertToScreen(p2)));
     }
 

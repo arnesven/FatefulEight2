@@ -4,11 +4,14 @@ import model.Model;
 import model.characters.appearance.CharacterAppearance;
 import model.classes.Classes;
 import model.journal.InitialStoryPart;
+import model.mainstory.thepast.RigorNode;
 import model.states.GameState;
 import model.states.dailyaction.AdvancedDailyActionState;
 import model.states.dailyaction.DailyActionNode;
 import view.sprites.Animation;
 import view.sprites.Sprite;
+import view.subviews.PartyManagementEveningSubView;
+import view.subviews.SubView;
 
 import java.awt.*;
 
@@ -53,7 +56,7 @@ public class EverixStandingUpNode extends DailyActionNode {
     @Override
     public void setTimeOfDay(Model model, AdvancedDailyActionState state) {}
 
-    private static class TalkToEverixState extends GameState {
+    private class TalkToEverixState extends GameState {
         public TalkToEverixState(Model model) {
             super(model);
         }
@@ -61,6 +64,10 @@ public class EverixStandingUpNode extends DailyActionNode {
         @Override
         public GameState run(Model model) {
             leaderSay("Are you going to be okay?");
+            SubView subView = model.getSubView();
+            if (subView instanceof PartyManagementEveningSubView) {
+                ((PartyManagementEveningSubView)subView).addCalloutAtNode(EverixStandingUpNode.this, new Point(0, -1), 60);
+            }
             printQuote("Everix", "Yes. Let's just get to the Witch as soon as we can.");
             leaderSay("We're on our way.");
             return null;

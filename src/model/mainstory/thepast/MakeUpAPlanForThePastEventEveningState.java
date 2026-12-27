@@ -6,8 +6,12 @@ import model.journal.JournalEntry;
 import model.journal.PartSevenStoryPart;
 import model.map.locations.AncientCityLocation;
 import model.states.EveningState;
+import util.MyLists;
+import util.MyRandom;
 
-import java.awt.*;
+import java.util.Collections;
+import java.util.List;
+import java.awt.Point;
 
 public class MakeUpAPlanForThePastEventEveningState extends EveningState {
     private final PartSevenStoryPart partSevenStoryPart;
@@ -25,6 +29,7 @@ public class MakeUpAPlanForThePastEventEveningState extends EveningState {
             leaderSay("It doesn't look much different than the future actually. But I'd better come up with a plan if I ever want to get back home.");
             leaderSay("Maybe the Quad knows something about time travel? They may not be the friendliest people, but it's the best lead I've got.");
             leaderSay("And I can't let Arabella roam free either. Who knows what temporal paradoxes may occur if I don't get her before she can get to the Quad.");
+            leaderSay("On the other hand, if there are people actively resisting the Quad... maybe they can help me.");
         } else {
             GameCharacter other = model.getParty().getRandomPartyMember(model.getParty().getLeader());
             GameCharacter other2 = other;
@@ -74,7 +79,22 @@ public class MakeUpAPlanForThePastEventEveningState extends EveningState {
             partyMemberSay(other, "Maybe Arabella will manage to usurp the throne herself.");
             partyMemberSay(other2, "And that changes the future?");
             leaderSay("It could. Or perhaps not. I'm not sure. But we can't take the chance that it doesn't.");
-            partyMemberSay(other2, "Alright, you've convinced me.");
+            partyMemberSay(other2, "Alright, you've convinced me. But if the capital really is as dangerous as they say, maybe " +
+                    "it could be good to find those resistance guys.");
+            leaderSay("It probably wont hurt our chances to befriend them.");
+            partyMemberSay(other, "I still can't quite wrap my head around this, time travel and all.");
+            leaderSay("Let's just try to keep our heads. Okay everybody?");
+            List<GameCharacter> everybodyButLeader = MyLists.filter(model.getParty().getPartyMembers(),
+                    gc -> gc != model.getParty().getLeader());
+            Collections.shuffle(everybodyButLeader);
+            String leaderName = model.getParty().getLeader().getFirstName();
+            for (GameCharacter gc : everybodyButLeader) {
+                partyMemberSay(gc, MyRandom.sample(List.of("Right!", "Understood.",
+                        "Of course.", "I agree.", "Sounds good to me.", "Lead on " + leaderName + ".",
+                        "Yes.", "Let's get going.", "Yeah.", "Okay.", "Alright.",
+                        "Fair enough.", "Fine with me.", "Okay " + leaderName + ".",
+                        "Good plan.")));
+            }
         }
         AncientCityLocation capital = PartSevenStoryPart.getCapitalCity(model);
         Point p = model.getWorld().getPositionForLocation(capital);

@@ -104,7 +104,8 @@ public class MeetWithResistanceFighterInCityAEvent extends DailyEventState {
         } else {
             portraitSay("You lot obviously aren't from Recca. Who are you?");
         }
-        leaderSay(imOrWereCap() + " travellers from... from far away. But I assure you, " +
+        leaderSay(model.getParty().getLeader().getName() + " and company. " +
+                imOrWereCap() + " travellers from... from far away. But I assure you, " +
                 imOrWere() + " no friends of the Quad...rificus. " +
                 "In fact, we are tracking one of their associates, a woman named Arabella.");
         portraitSay("Arabella? Never heard of her. Is she one of their lieutenants?");

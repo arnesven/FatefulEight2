@@ -1,11 +1,14 @@
 package model.quests;
 
+import control.FatefulEight;
 import model.Model;
 import model.characters.appearance.CharacterAppearance;
 import model.characters.appearance.SilhouetteAppearance;
 import model.combat.CombatAdvantage;
 import model.enemies.*;
 import model.journal.PartSevenStoryPart;
+import model.journal.StoryPart;
+import model.mainstory.thepast.RigorTravelsWithPartyToResistanceHQTownEvent;
 import model.quests.scenes.ArrowlessEdge;
 import model.states.GameState;
 import model.states.QuestState;
@@ -68,7 +71,9 @@ public class GangWarsQuest extends PastMainQuest {
     public GameState endOfQuest(Model model, QuestState state, boolean questWasSuccess) {
         GameState toReturn = super.endOfQuest(model, state, questWasSuccess);
         if (questWasSuccess) {
-            // return new RigorTravelsWithPartyToResistanceHQTownEvent
+            PartSevenStoryPart partSeven = (PartSevenStoryPart) model.getMainStory().getStoryParts().getLast();
+            partSeven.setGangWarsCompleted();
+            return new RigorTravelsWithPartyToResistanceHQTownEvent(model, partSeven);
         }
         return toReturn;
     }
@@ -146,6 +151,10 @@ public class GangWarsQuest extends PastMainQuest {
                     nodeGrid[x][y].connectTo(edge);
                 }
             }
+        }
+
+        if (FatefulEight.inDebugMode()) {
+            nodeGrid[5][7].connectTo(new QuestEdge(getSuccessEndingNode(), QuestEdge.VERTICAL));
         }
 
         quadForces = new ArrayList<>();

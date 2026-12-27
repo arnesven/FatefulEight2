@@ -7,19 +7,17 @@ import model.characters.appearance.AdvancedAppearance;
 import model.characters.appearance.CharacterAppearance;
 import model.characters.appearance.EyePatchDetail;
 import model.characters.appearance.FacialExpression;
-import model.classes.CharacterClass;
 import model.classes.Classes;
 import model.mainstory.thepast.*;
 import model.map.Direction;
 import model.map.HexLocation;
 import model.map.locations.AncientCityLocation;
-import model.quests.MainQuest;
-import model.quests.MindMachineQuest;
-import model.quests.PastMainQuest;
+import model.quests.*;
 import model.races.Race;
 import model.states.DailyEventState;
 import model.states.EveningState;
 import model.states.GameState;
+import model.states.dailyaction.DailyActionNode;
 import model.states.dailyaction.TownDailyActionState;
 import util.MyPair;
 import view.MyColors;
@@ -39,6 +37,9 @@ public class PartSevenStoryPart extends StoryPart {
     private final String castle;
     private int step = INITIAL_STEP;
     private AdvancedAppearance rigorAppearance;
+    private boolean isGangWarsQuestCompleted;
+    private boolean isHostageQuestCompleted;
+    private DailyActionNode rigorNode;
 
     public PartSevenStoryPart(Model model, String castle) {
         this.castle = castle;
@@ -47,6 +48,7 @@ public class PartSevenStoryPart extends StoryPart {
         rigorAppearance.addFaceDetail(new EyePatchDetail());
         rigorAppearance.setDetailColor(MyColors.DARK_BLUE);
         rigorAppearance.setClass(Classes.CAP);
+        this.rigorNode = new RigorNode(rigorAppearance);
     }
 
     @Override
@@ -193,18 +195,38 @@ public class PartSevenStoryPart extends StoryPart {
             return new AskCommonerAboutRegionEvent(model, this);
         }
         if (step == COME_UP_WITH_PLAN) {
-            if (model.getCurrentHex().getLocation() == getCityB(model)) {
+            if (model.getCurrentHex().getLocation() == getCityB(model) && !isOfferedHostageQuest(model)) {
                 return new MeetWithResistanceLeaderInCityBEvent(model, this);
             }
-            if (model.getCurrentHex().getLocation() == getCityA(model)) {
+            if (model.getCurrentHex().getLocation() == getCityA(model) && !isOfferedGangWarsQuest(model)) {
                 return new MeetWithResistanceFighterInCityAEvent(model, this);
             }
         }
         return null;
     }
 
+    private boolean isOfferedHostageQuest(Model model) {
+        return model.getParty().getQuestHandler().getOfferedQuest(HostageNegotiationQuest.QUEST_NAME) != null;
+    }
+
+    private boolean isOfferedGangWarsQuest(Model model) {
+        return model.getParty().getQuestHandler().getOfferedQuest(GangWarsQuest.QUEST_NAME) != null;
+    }
+
     public CharacterAppearance getRigorAppearance() {
         return rigorAppearance;
+    }
+
+    public void setGangWarsCompleted() {
+        this.isGangWarsQuestCompleted = true;
+    }
+
+    @Override
+    public DailyActionNode getEveningManagementNode(Model model) {
+        if (step == ONE_QUEST_DONE) {
+            return rigorNode;
+        }
+        return null;
     }
 
     private class PartSevenJournalEntry extends ThePastJournalEntry {
@@ -219,19 +241,37 @@ public class PartSevenStoryPart extends StoryPart {
             if (step == INITIAL_STEP) {
                 return "Complete the quest " + MindMachineQuest.QUEST_NAME + ".";
             }
+            if (step == TRAVELED_TO_THE_PAST) {
+                return "In an attempt to stop Arabella's plans you tried to destroy her Mind Machine. " +
+                        "The machine malfunctioned and transported you to an unknown location.\n\n" +
+                        "Now you need to figure out where you are.";
+            }
             if (step == FOUND_OUT_STUFF) {
                 return "You have been transported back in time to the time when the " +
                         "Quad took control of the ancient kingdom of Recca.\n\n" +
                         "You need to figure out what to do next.";
             }
             if (step == COME_UP_WITH_PLAN) {
-                return "You've decided to try to get close to the Quad and potentially meet with them. " +
-                        "The Quad's magic seems like your best hope of getting back to your own time.\n\n" +
-                        "They are apparently located in the capital of Recca." ;
+                String base = "You've decided to try to get close to the Quad and potentially meet with them. " +
+                        "The Quad's magic seems like your best hope of getting back to your own time. " +
+                        "They are apparently located in the capital of Recca.\n\n" +
+                        "Another option may be to link up with the group resisting the Quad's authority." +
+                        "They are located somewhere in the other cities of Recca.";
+                return base;
             }
-            return "In an attempt to stop Arabella's plans you tried to destroy her Mind Machine. " +
-                    "The machine malfunctioned and transported you to an unknown location.\n\n" +
-                    "Now you need to figure out where you are.";
+            if (step == ONE_QUEST_DONE) {
+                String base;
+                if (isGangWarsQuestCompleted) {
+                    base = "You've helped Rigor wrest a Reccan city from the Quad's control. " +
+                            "She has promised to introduce you to the Resistance leader at their headquarters. " +
+                            "It is located in another Reccan city.";
+                } else { // Hostage negotiation quest
+                    base = "TODO!";
+                }
+                return base;
+            }
+
+            return "TODO";
         }
 
         @Override
@@ -254,6 +294,14 @@ public class PartSevenStoryPart extends StoryPart {
             if (step == COME_UP_WITH_PLAN) {
                 AncientCityLocation cap = getCapitalCity(model);
                 return model.getWorld().getPositionForLocation(cap);
+            }
+            if (step == ONE_QUEST_DONE) {
+                if (isGangWarsQuestCompleted) {
+                    return model.getWorld().getPositionForLocation(getCityB(model));
+                }
+                if (isHostageQuestCompleted) {
+                    return model.getWorld().getPositionForLocation(getCityA(model));
+                }
             }
             return null;
         }
