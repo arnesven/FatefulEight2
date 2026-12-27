@@ -33,6 +33,9 @@ public class PartSevenStoryPart extends StoryPart {
     private static final int TRAVELED_TO_THE_PAST = 1;
     private static final int FOUND_OUT_STUFF = 2;
     private static final int COME_UP_WITH_PLAN = 3;
+    private static final int ONE_QUEST_DONE = 4;
+    private static final int BOTH_QUESTS_DONE = 5;
+
     private final String castle;
     private int step = INITIAL_STEP;
     private AdvancedAppearance rigorAppearance;

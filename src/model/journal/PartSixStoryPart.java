@@ -7,6 +7,7 @@ import model.characters.PersonalityTrait;
 import model.characters.appearance.CharacterAppearance;
 import model.characters.appearance.FacialExpression;
 import model.characters.appearance.WeepingAmount;
+import model.classes.CharacterClass;
 import model.classes.Classes;
 import model.horses.Horse;
 import model.horses.Pony;
@@ -20,11 +21,13 @@ import model.map.locations.RubiqPyramidLocation;
 import model.quests.*;
 import model.states.DailyEventState;
 import model.states.GameState;
+import model.states.dailyaction.DailyActionNode;
 import model.states.dailyaction.TownDailyActionState;
 import model.tasks.DestinationTask;
 import util.*;
 import view.LogView;
 import view.SimpleMessageView;
+import view.sprites.Sprite;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -38,12 +41,17 @@ public class PartSixStoryPart extends StoryPart {
     private  Point assaultPoint;
     private int internalStep = 0;
     private boolean completed = false;
+    private DailyActionNode everixLyingDownNode;
+    private DailyActionNode everixStandingUpNode;
+
 
     public PartSixStoryPart(Model model, String castleName) {
         this.castle = castleName;
         this.gainSupportOfRemotePeopleTask = model.getMainStory().makeRemotePeopleSupportTask(model);
         this.gainSupportOfNeighborKingdomTasks = model.getMainStory().makeNeighborKingdomTasks(model);
         setAssaultPoint(model);
+        everixLyingDownNode = new EverixLyingDownNode(model);
+        everixStandingUpNode = new EverixStandingUpNode(model);
     }
 
     public void setCompleted(boolean b) {
@@ -137,6 +145,17 @@ public class PartSixStoryPart extends StoryPart {
                 }
             }
         }
+    }
+
+    @Override
+    public DailyActionNode getEveningManagementNode(Model model) {
+        if (internalStep == 1) {
+            return everixLyingDownNode;
+        }
+        if (internalStep == 2) {
+            return everixStandingUpNode;
+        }
+        return null;
     }
 
     @Override

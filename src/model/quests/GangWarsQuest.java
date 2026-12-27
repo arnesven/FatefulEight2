@@ -7,6 +7,7 @@ import model.combat.CombatAdvantage;
 import model.enemies.*;
 import model.journal.PartSevenStoryPart;
 import model.quests.scenes.ArrowlessEdge;
+import model.states.GameState;
 import model.states.QuestState;
 import sound.BackgroundMusic;
 import util.MyLists;
@@ -61,6 +62,15 @@ public class GangWarsQuest extends PastMainQuest {
     @Override
     public MyPair<CharacterAppearance, String> getQuestGiver(Model model, PartSevenStoryPart partSevenStoryPart) {
         return new MyPair<>(partSevenStoryPart.getRigorAppearance(), "Rigor");
+    }
+
+    @Override
+    public GameState endOfQuest(Model model, QuestState state, boolean questWasSuccess) {
+        GameState toReturn = super.endOfQuest(model, state, questWasSuccess);
+        if (questWasSuccess) {
+            // return new RigorTravelsWithPartyToResistanceHQTownEvent
+        }
+        return toReturn;
     }
 
     @Override

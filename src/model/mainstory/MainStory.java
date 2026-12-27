@@ -10,6 +10,7 @@ import model.map.*;
 import model.quests.*;
 import model.states.EveningState;
 import model.states.InitialLeadsEveningState;
+import model.states.dailyaction.DailyActionNode;
 import model.states.dailyaction.TownDailyActionState;
 import util.MyLists;
 import util.MyPair;
@@ -359,5 +360,12 @@ public class MainStory implements Serializable {
             return null;
         }
         return storyParts.getLast().generateEveningState(model, freeLodging, freeRations);
+    }
+
+    public DailyActionNode getEveningManagementNode(Model model) {
+        if (isStarted()) {
+            return storyParts.getLast().getEveningManagementNode(model);
+        }
+        return null;
     }
 }

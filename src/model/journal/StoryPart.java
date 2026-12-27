@@ -10,6 +10,7 @@ import model.map.WorldHex;
 import model.quests.MainQuest;
 import model.quests.Quest;
 import model.states.EveningState;
+import model.states.dailyaction.DailyActionNode;
 import model.states.dailyaction.TownDailyActionState;
 import util.MyPair;
 import view.sprites.DestinationMapMarker;
@@ -72,6 +73,10 @@ public abstract class StoryPart implements Serializable {
     }
 
     public EveningState generateEveningState(Model model, boolean freeLodging, boolean freeRations) {
+        return null;
+    }
+
+    public DailyActionNode getEveningManagementNode(Model model) {
         return null;
     }
 }

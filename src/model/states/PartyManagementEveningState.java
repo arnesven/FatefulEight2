@@ -38,6 +38,10 @@ public class PartyManagementEveningState extends AdvancedDailyActionState {
                  break;
              }
         }
+        var node = model.getMainStory().getEveningManagementNode(model);
+        if (node != null) {
+            addNode(3, 2, node);
+        }
     }
 
     @Override

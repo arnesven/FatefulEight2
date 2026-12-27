@@ -86,14 +86,7 @@ public class PartyManagementEveningSubView extends DailyActionSubView {
         drawExtraTents(model);
         drawPartyArea(model, campfirePositions);
         drawDog(model);
-        drawMainStoryThings(model);
         drawCallouts(model);
-    }
-
-    private void drawMainStoryThings(Model model) {
-        // FEATURE: Let story part draw things between tent 1 and 2,
-        // For example, draw Everix in Part Six, first lying down and then standing up
-        // after talking to her.
     }
 
     private void drawRoad(Model model) {
