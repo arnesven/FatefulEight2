@@ -3,14 +3,11 @@ package model.items.weapons;
 import model.items.Item;
 import model.items.PirateItem;
 import model.items.Prevalence;
-import view.sprites.RangedStrikeEffect;
-import view.sprites.RunOnceAnimationSprite;
-import view.sprites.Sprite;
-import view.sprites.TwoHandedItemSprite;
+import view.sprites.*;
 
 public class Harpoons extends OneHandedPolearmWeapon implements PirateItem {
 
-    private static final Sprite SPRITE = new TwoHandedItemSprite(0, 17);
+    private static final Sprite SPRITE = new ItemSprite(0, 17);
 
     public Harpoons() {
         super("Harpoons", 30, new int[]{10,10,10,10});

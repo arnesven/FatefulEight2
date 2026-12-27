@@ -27,19 +27,24 @@ public class QuadGoonsEvent extends DailyEventState {
     @Override
     protected void doEvent(Model model) {
         println("Another group of Quad Goons have caught up to you. They attack!");
+        List<Enemy> enemies = makeQuadGoonEnemyGroup(MyRandom.randInt(8, 12));
+        runCombat(enemies);
+    }
+
+    public static List<Enemy> makeQuadGoonEnemyGroup(int groupSize) {
         List<Character> groups = new ArrayList<>(List.of('A', 'B', 'C', 'D', 'E', 'F'));
         List<Enemy> enemies = new ArrayList<>();
 
-        for (int numberOfEnemies = MyRandom.randInt(8, 12); enemies.size() < numberOfEnemies ; ) {
+        while (enemies.size() < groupSize) {
             QuadGoonEnemy e = makeEnemy(enemies, groups);
             if (e.getEnemyGroup() != '!') {
                 enemies.add(e);
             }
         }
-        runCombat(enemies);
+        return enemies;
     }
 
-    private QuadGoonEnemy makeEnemy(List<Enemy> enemies, List<Character> groups) {
+    private static QuadGoonEnemy makeEnemy(List<Enemy> enemies, List<Character> groups) {
         int dieRoll = MyRandom.rollD10();
         switch (dieRoll) {
             case 1:
@@ -64,7 +69,7 @@ public class QuadGoonsEvent extends DailyEventState {
         }
     }
 
-    private char findGroup(Class<? extends QuadGoonEnemy> quadGoonClass, List<Enemy> enemies,
+    private static char findGroup(Class<? extends QuadGoonEnemy> quadGoonClass, List<Enemy> enemies,
                            List<Character> groups) {
         Enemy e = MyLists.find(enemies, en -> en.getClass().equals(quadGoonClass));
         if (e != null) {

@@ -3,8 +3,12 @@ package model.journal;
 import model.Model;
 import model.characters.GameCharacter;
 import model.characters.PersonalityTrait;
+import model.characters.appearance.AdvancedAppearance;
 import model.characters.appearance.CharacterAppearance;
+import model.characters.appearance.EyePatchDetail;
 import model.characters.appearance.FacialExpression;
+import model.classes.CharacterClass;
+import model.classes.Classes;
 import model.mainstory.thepast.*;
 import model.map.Direction;
 import model.map.HexLocation;
@@ -12,11 +16,13 @@ import model.map.locations.AncientCityLocation;
 import model.quests.MainQuest;
 import model.quests.MindMachineQuest;
 import model.quests.PastMainQuest;
+import model.races.Race;
 import model.states.DailyEventState;
 import model.states.EveningState;
 import model.states.GameState;
 import model.states.dailyaction.TownDailyActionState;
 import util.MyPair;
+import view.MyColors;
 import view.subviews.PortraitSubView;
 
 import java.awt.*;
@@ -29,9 +35,15 @@ public class PartSevenStoryPart extends StoryPart {
     private static final int COME_UP_WITH_PLAN = 3;
     private final String castle;
     private int step = INITIAL_STEP;
+    private AdvancedAppearance rigorAppearance;
 
     public PartSevenStoryPart(Model model, String castle) {
         this.castle = castle;
+        rigorAppearance = PortraitSubView.makeRandomPortrait(Classes.CAP,
+                Race.HIGH_ELF, true);
+        rigorAppearance.addFaceDetail(new EyePatchDetail());
+        rigorAppearance.setDetailColor(MyColors.DARK_BLUE);
+        rigorAppearance.setClass(Classes.CAP);
     }
 
     @Override
@@ -113,8 +125,13 @@ public class PartSevenStoryPart extends StoryPart {
             state.leaderSay("Arabella! So she must be here too...", FacialExpression.surprised);
             state.println(model.getParty().getLeader().getFirstName() + " smacks " + GameState.hisOrHer(model.getParty().getLeader().getGender()) +
                     " fist into " + GameState.hisOrHer(model.getParty().getLeader().getGender()) + " palm.");
-            port.portraitSay(model, state, "You know, if you want to go to a city, I would not recommend the capital. " +
-                    "I went there a few months back and barely made it out alive! If the Quadrificous' goons won't get you, bandits or monsters will!");
+            if (currentLoc == capital) {
+                port.portraitSay(model, state, "You know, if you want to go to a city, I would not recommend staying here in the capital. " +
+                        "This used to be a peaceful place, but since the Quadrificus took over, the city is crawling with their goons.");
+            } else {
+                port.portraitSay(model, state, "You know, if you want to go to a city, I would not recommend the capital. " +
+                        "I went there a few months back and barely made it out alive! If the Quadrificus' goons won't get you, bandits or monsters will!");
+            }
             state.leaderSay("That does sound bad...");
             AncientCityLocation cityA = getCityA(model);
             AncientCityLocation cityB = getCityB(model);
@@ -174,13 +191,17 @@ public class PartSevenStoryPart extends StoryPart {
         }
         if (step == COME_UP_WITH_PLAN) {
             if (model.getCurrentHex().getLocation() == getCityB(model)) {
-                return new MeetWithResistanceLeaderInCityBEvent(model);
+                return new MeetWithResistanceLeaderInCityBEvent(model, this);
             }
             if (model.getCurrentHex().getLocation() == getCityA(model)) {
-                return new MeetWithResistanceFighterInCityAEvent(model);
+                return new MeetWithResistanceFighterInCityAEvent(model, this);
             }
         }
         return null;
+    }
+
+    public CharacterAppearance getRigorAppearance() {
+        return rigorAppearance;
     }
 
     private class PartSevenJournalEntry extends ThePastJournalEntry {

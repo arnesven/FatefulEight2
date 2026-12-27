@@ -456,6 +456,10 @@ public class CombatEvent extends DailyEventState {
 
     public void destroyEnemy(Model model, Enemy enemy, GameCharacter killer) {
         System.out.println("Destroying enemy " + enemy.getName());
+        if (!enemies.contains(enemy)) {
+            System.err.println("Enemy no longer existed!");
+            return;
+        }
         enemies.remove(enemy);
         combatMatrix.remove(enemy);
         if (killer != null) {

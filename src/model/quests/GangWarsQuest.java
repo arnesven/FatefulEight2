@@ -60,7 +60,7 @@ public class GangWarsQuest extends PastMainQuest {
 
     @Override
     public MyPair<CharacterAppearance, String> getQuestGiver(Model model, PartSevenStoryPart partSevenStoryPart) {
-        return new MyPair<>(new SilhouetteAppearance(), "Resistance Fighter");
+        return new MyPair<>(partSevenStoryPart.getRigorAppearance(), "Rigor");
     }
 
     @Override

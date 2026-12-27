@@ -2,13 +2,17 @@ package model.mainstory.thepast;
 
 import model.Model;
 import model.journal.JournalEntry;
+import model.journal.PartSevenStoryPart;
 import model.mainstory.MainStory;
 import model.quests.HostageNegotiationQuest;
 import model.states.DailyEventState;
 
 public class MeetWithResistanceLeaderInCityBEvent extends DailyEventState {
-    public MeetWithResistanceLeaderInCityBEvent(Model model) {
+    private final PartSevenStoryPart storyPart;
+
+    public MeetWithResistanceLeaderInCityBEvent(Model model, PartSevenStoryPart partSevenStoryPart) {
         super(model);
+        this.storyPart = partSevenStoryPart;
     }
 
     @Override
